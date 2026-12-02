@@ -44,6 +44,7 @@ for (const path of paths) {
   assert.equal($('link[rel="canonical"]').attr('href'), url.href, path);
   assert.equal($('main h1').length, 1, path);
   assert.equal($('#marketingbar,.wpcom-site-banner').length, 0, path);
+  if (path === '/' || products.has(path)) assert.equal($('script[type="application/ld+json"]').length, 1, `Structured data on ${path}`);
   if (products.has(path)) {
     const links = $('main a[href^="https://wa.me/"]').toArray().map(link => new URL($(link).attr('href')));
     assert(links.some(link => link.pathname === '/8613967549919' && link.searchParams.get('text')), path);
@@ -70,6 +71,7 @@ for (const page of editions.pages) {
   const $ = load(await response.text());
   assert.equal($('link[rel="canonical"]').attr('href'), url.href, page.path);
   assert.equal($('main h1').length, 1, page.path);
+  if (page.source === '/' || products.has(page.source)) assert.equal($('script[type="application/ld+json"]').length, 1, `Structured data on ${page.path}`);
   assert.equal($('html').attr('lang'), editions.languages.find(language => language.code === page.lang).htmlLang, page.path);
   const links = $('a[href^="https://wa.me/"]').toArray().map(link => new URL($(link).attr('href')));
   assert(links.some(link => link.pathname === '/8613967549919' && link.searchParams.get('text')), page.path);

@@ -5,6 +5,7 @@ import { get, live, pagePath, readPublication, source } from './cms.mjs';
 import { imageLibrary, uploadUrl } from './media.mjs';
 import { esc, layout, portable, swatch, text } from './markup.mjs';
 import { localize } from './localize.mjs';
+import { addStructuredData } from './structured.mjs';
 
 const root=resolve('.');
 const staging=await mkdtemp(join(root,'.gh-build-'));
@@ -118,6 +119,8 @@ try {
   await writeFile(join(staging,'publication.json'),JSON.stringify({revision,pages:prepared.map(p=>({id:p.page.id,path:p.page.path,modified:p.page.modified_gmt})),products:products.map(p=>p.page.path)})+'\n');
   // Spanish, French and Arabic editions of the pages above, plus language links and the multilingual sitemap.
   await localize({root:staging,paths});
+  // Organization, website and product data for search engines, in every language. Products never carry a price.
+  await addStructuredData({root:staging});
   await rm(join(root,'dist'),{recursive:true,force:true});
   await rename(staging,join(root,'dist'));
   console.log(`Built ${paths.length} pages including ${products.length} products and ${media.count()} locally hosted images.`);

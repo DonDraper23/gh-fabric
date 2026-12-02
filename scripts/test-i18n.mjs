@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { localize } from './localize.mjs';
+import { addStructuredData } from './structured.mjs';
 
 // Runs the language editions against saved copies of the English pages (test/fixtures/dist),
 // so no WordPress access is needed. Run with: npm test
@@ -38,6 +39,7 @@ async function prepare() {
     const summary = await localize({root: dist, paths, strict: true});
     assert.equal(summary.pages.length, 12, 'four pages in each of three languages');
     assert.deepEqual(summary.untranslated, {});
+    await addStructuredData({root: dist});
 
     const es = await read(dist, '/es/');
     assert.equal(es('html').attr('lang'), 'es');
@@ -81,6 +83,28 @@ async function prepare() {
     assert(sitemap.includes('<loc>https://gh-fabric.com/ar/plasma-two-tone/</loc>'));
     assert(sitemap.includes('hreflang="x-default" href="https://gh-fabric.com/plasma-two-tone/"'));
     assert(sitemap.includes('<loc>https://gh-fabric.com/new-collection/</loc></url>'));
+
+    const graph = $ => JSON.parse($('script[type="application/ld+json"]').html())['@graph'];
+    const enHome = graph(home);
+    assert.deepEqual(enHome.map(n => n['@type']), ['Organization', 'WebSite']);
+    assert.equal(enHome[0].telephone, '+86 139 6754 9919');
+    assert.equal(enHome[0].address.addressCountry, 'CN');
+    assert.deepEqual(enHome[1].inLanguage, ['en', 'es', 'fr', 'ar']);
+    const blush = graph(await read(dist, '/blush-floral-rayon-yjaedf0058/'))[0];
+    assert.equal(blush['@type'], 'Product');
+    assert.equal(blush.name, 'Blush Floral Rayon');
+    assert.equal(blush.sku, 'YJAEDF0058');
+    assert.equal(blush.url, 'https://gh-fabric.com/blush-floral-rayon-yjaedf0058/');
+    assert(blush.image.startsWith('https://gh-fabric.com/media/'));
+    assert(blush.additionalProperty.some(p => p.name === 'Published swatch weight' && p.value === '110 g/m²'));
+    assert(!('offers' in blush), 'prices change per order, so no offer is published');
+    const esBlush = graph(await read(dist, '/es/blush-floral-rayon-yjaedf0058/'))[0];
+    assert.equal(esBlush.name, 'Rayón floral rosa pálido');
+    assert.equal(esBlush.sku, 'YJAEDF0058');
+    assert(esBlush.additionalProperty.length >= 2);
+    const plasma = graph(await read(dist, '/plasma-two-tone/'))[0];
+    assert.equal(plasma.sku, undefined, 'no design code, no sku');
+    assert.equal(archive('script[type="application/ld+json"]').length, 0, 'the archive has no structured data');
 
     execFileSync(process.execPath, [join(here, 'check.mjs')], {cwd: work, stdio: 'inherit'});
   } finally {

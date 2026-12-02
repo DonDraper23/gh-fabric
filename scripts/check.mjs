@@ -3,6 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
 import { live } from './cms.mjs';
+import { company } from './structured.mjs';
 
 const root='dist';
 const publication=JSON.parse(await readFile(join(root,'publication.json'),'utf8'));
@@ -35,6 +36,32 @@ for(const path of paths) {
     assert.equal($('#samples').length,1);
   }
 }
+// Structured data: company details on every home page, product details on every product page, never a price.
+const structured=async(path,{home,product})=>{
+  const $=load(await readFile(join(root,path,'index.html'),'utf8'));
+  const scripts=$('script[type="application/ld+json"]');
+  if(!home&&!product){assert.equal(scripts.length,0,`No structured data expected on ${path}`);return;}
+  assert.equal(scripts.length,1,`One structured data block on ${path}`);
+  const graph=JSON.parse(scripts.html())['@graph'];
+  assert(!JSON.stringify(graph).match(/"(?:offers?|price|priceCurrency|aggregateRating|review)"/),`Prices and ratings stay out of structured data on ${path}`);
+  const kinds=graph.map(node=>node['@type']);
+  if(home){
+    assert.deepEqual(kinds.filter(kind=>kind!=='Product'),['Organization','WebSite'],`Company data on ${path}`);
+    const org=graph.find(node=>node['@type']==='Organization');
+    assert.equal(org.email,company.email);
+    assert.equal(org.telephone,company.telephone);
+    assert.equal(new URL($('footer a[href^="https://wa.me/"]').attr('href')).pathname,'/'+company.telephone.replace(/\D/g,''),`Footer phone matches the company data on ${path}`);
+    assert($('footer').text().includes(company.address.streetAddress),`Footer address matches the company data on ${path}`);
+  }
+  if(product){
+    const item=graph.find(node=>node['@type']==='Product');
+    assert(item,`Product data on ${path}`);
+    assert.equal(item.name,$('main h1').text().replace(/\s+/g,' ').trim());
+    assert.equal(item.url,$('link[rel="canonical"]').attr('href'));
+    assert(item.description&&item.image,`Description and image in the product data on ${path}`);
+  }
+};
+for(const path of paths)await structured(path,{home:path==='/',product:publication.products.includes(path)});
 // Language editions: every one must stand on its own and point at its siblings.
 const i18n=JSON.parse(await readFile(join(root,'i18n.json'),'utf8'));
 const hreflangs=async path=>{
@@ -67,6 +94,7 @@ for(const page of i18n.pages) {
     const target=new URL($(link).attr('href'),live).pathname;
     if(!target.startsWith('/media/')&&target!=='/site.css')await access(join(root,target,'index.html'));
   }
+  await structured(page.path,{home:page.source==='/',product:publication.products.includes(page.source)});
   const own=await hreflangs(page.path);
   assert(own.some(a=>a.hreflang===language.htmlLang&&a.href===url),`Self link on ${page.path}`);
   assert(own.some(a=>a.hreflang==='en'&&a.href===new URL(page.source,live).href),`English link on ${page.path}`);
