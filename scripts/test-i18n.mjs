@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { load } from 'cheerio';
+import { localize } from './localize.mjs';
+
+// Runs the language editions against saved copies of the English pages (test/fixtures/dist),
+// so no WordPress access is needed. Run with: npm test
+const here = dirname(fileURLToPath(import.meta.url));
+const fixtures = join(here, '../test/fixtures/dist');
+const read = (dist, path) => readFile(join(dist, path, 'index.html'), 'utf8').then(html => load(html));
+const whatsapp = $ => $('a[href^="https://wa.me/"]').toArray().map(a => new URL($(a).attr('href')).searchParams.get('text'));
+
+async function prepare() {
+  const work = await mkdtemp(join(tmpdir(), 'gh-i18n-'));
+  const dist = join(work, 'dist');
+  await cp(fixtures, dist, {recursive: true});
+  const publication = JSON.parse(await readFile(join(dist, 'publication.json'), 'utf8'));
+  const paths = ['/', ...publication.pages.map(p => p.path)];
+  // check.mjs also confirms that every referenced image exists.
+  for (const path of paths) {
+    const html = await readFile(join(dist, path, 'index.html'), 'utf8');
+    for (const ref of new Set(html.match(/\/media\/[\w.-]+/g) || [])) {
+      await mkdir(dirname(join(dist, ref)), {recursive: true});
+      await writeFile(join(dist, ref), '');
+    }
+  }
+  return {work, dist, paths};
+}
+
+// 1. The saved pages are fully translated in every language.
+{
+  const {work, dist, paths} = await prepare();
+  try {
+    const summary = await localize({root: dist, paths, strict: true});
+    assert.equal(summary.pages.length, 12, 'four pages in each of three languages');
+    assert.deepEqual(summary.untranslated, {});
+
+    const es = await read(dist, '/es/');
+    assert.equal(es('html').attr('lang'), 'es');
+    assert.equal(es('html').attr('dir'), 'ltr');
+    assert.equal(es('h1').text(), 'Telas para ropa de mujer desde Keqiao');
+    assert.equal(es('link[rel="canonical"]').attr('href'), 'https://gh-fabric.com/es/');
+    assert.equal(es('.brand').attr('href'), '/es/');
+    assert(es('#fabrics a').toArray().some(a => es(a).attr('href') === '/es/plasma-two-tone/'), 'cards link to the Spanish product pages');
+    assert.equal(es('footer a[href="/new-collection/"]').text(), 'Archivo de colecciones', 'the archive stays English-only');
+    assert(whatsapp(es).every(text => text.startsWith('Hola GH-Fabric, quisiera solicitar')));
+
+    const esPlasma = await read(dist, '/es/plasma-two-tone/');
+    assert.equal(esPlasma('main a[href="/es/#fabrics"]').first().text(), '← Todas las telas');
+    assert(whatsapp(esPlasma).some(text => text.includes('Color / foto: Foto de pliegues violeta')));
+    assert(whatsapp(esPlasma).some(text => text.includes('muestra de Plasma bicolor.')));
+
+    const frBlush = await read(dist, '/fr/blush-floral-rayon-yjaedf0058/');
+    assert.equal(frBlush('title').text(), 'Viscose fleurie rose poudré – YJAEDF0058 – GH-Fabric');
+    assert(whatsapp(frBlush).every(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon')));
+    assert(whatsapp(frBlush).some(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon de Viscose fleurie rose poudré – YJAEDF0058.')));
+    assert.equal(frBlush('img[alt]').first().attr('alt').startsWith('Fiche design originale'), true);
+    assert.match(frBlush.text(), /Fiche design originale · YJAEDF0058/);
+
+    const ar = await read(dist, '/ar/sand-botanical-rayon-yjaedx7089/');
+    assert.equal(ar('html').attr('lang'), 'ar');
+    assert.equal(ar('html').attr('dir'), 'rtl');
+    assert.equal(ar('footer a[href^="mailto:"]').attr('dir'), 'ltr');
+    assert.equal(ar('main a[href="/ar/#fabrics"]').first().text(), '→ جميع الأقمشة');
+    assert.equal(ar('.lang-switch [aria-current]').text(), 'العربية');
+    assert.equal(ar('.lang-switch a').length, 3);
+
+    const home = await read(dist, '/');
+    assert.equal(home('html').attr('lang'), 'en');
+    assert.deepEqual(home('link[rel="alternate"]').toArray().map(l => home(l).attr('hreflang')), ['en', 'es', 'fr', 'ar', 'x-default']);
+    assert.deepEqual(home('.lang-switch a').toArray().map(a => home(a).attr('href')), ['/es/', '/fr/', '/ar/']);
+    const archive = await read(dist, '/new-collection/');
+    assert.equal(archive('link[rel="alternate"]').length, 0, 'the archive has no translations to point at');
+    assert.deepEqual(archive('.lang-switch a').toArray().map(a => archive(a).attr('href')), ['/es/', '/fr/', '/ar/']);
+
+    const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
+    assert(sitemap.includes('<loc>https://gh-fabric.com/ar/plasma-two-tone/</loc>'));
+    assert(sitemap.includes('hreflang="x-default" href="https://gh-fabric.com/plasma-two-tone/"'));
+    assert(sitemap.includes('<loc>https://gh-fabric.com/new-collection/</loc></url>'));
+
+    execFileSync(process.execPath, [join(here, 'check.mjs')], {cwd: work, stdio: 'inherit'});
+  } finally {
+    await rm(work, {recursive: true, force: true});
+  }
+}
+
+// 2. A product added in WordPress before it has been translated stays English-only and never blocks publishing.
+{
+  const {work, dist, paths} = await prepare();
+  try {
+    const html = (await readFile(join(dist, 'plasma-two-tone/index.html'), 'utf8')).replace(/Plasma Two-Tone/g, 'Brand New Fabric');
+    await mkdir(join(dist, 'brand-new-fabric'), {recursive: true});
+    await writeFile(join(dist, 'brand-new-fabric/index.html'), html.replace('https://gh-fabric.com/plasma-two-tone/', 'https://gh-fabric.com/brand-new-fabric/'));
+    const summary = await localize({root: dist, paths: [...paths, '/brand-new-fabric/'], strict: false});
+    assert.equal(summary.pages.length, 12);
+    assert(!summary.pages.some(page => page.source === '/brand-new-fabric/'));
+    const esHome = await read(dist, '/es/');
+    assert.equal(esHome('link[rel="alternate"]').length, 5);
+    const fresh = await read(dist, '/brand-new-fabric/');
+    assert.equal(fresh('link[rel="alternate"]').length, 0);
+    assert.deepEqual(fresh('.lang-switch a').toArray().map(a => fresh(a).attr('href')), ['/es/', '/fr/', '/ar/']);
+  } finally {
+    await rm(work, {recursive: true, force: true});
+  }
+}
+console.log('Language editions passed.');

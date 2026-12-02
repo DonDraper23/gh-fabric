@@ -59,6 +59,25 @@ for (const path of paths) {
   const shareImage = $('meta[property="og:image"]').attr('content');
   if (shareImage) media.add(new URL(shareImage, live).href);
 }
+// The Spanish, French and Arabic editions.
+const editions = process.argv.includes('--built')
+  ? JSON.parse(await readFile('dist/i18n.json', 'utf8'))
+  : await (await fetchLive(new URL('/i18n.json', live))).json();
+for (const page of editions.pages) {
+  const url = new URL(page.path, live);
+  const response = await fetchLive(url);
+  assert.equal(response.status, 200, page.path);
+  const $ = load(await response.text());
+  assert.equal($('link[rel="canonical"]').attr('href'), url.href, page.path);
+  assert.equal($('main h1').length, 1, page.path);
+  assert.equal($('html').attr('lang'), editions.languages.find(language => language.code === page.lang).htmlLang, page.path);
+  const links = $('a[href^="https://wa.me/"]').toArray().map(link => new URL($(link).attr('href')));
+  assert(links.some(link => link.pathname === '/8613967549919' && link.searchParams.get('text')), page.path);
+  for (const img of $('main img').toArray()) {
+    const image = new URL($(img).attr('src'), live);
+    if (image.origin === live) media.add(image.href);
+  }
+}
 for (const url of media) {
   const response = await fetchLive(url, {method: 'HEAD'});
   assert.equal(response.status, 200, url);

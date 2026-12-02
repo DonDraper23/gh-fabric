@@ -51,5 +51,14 @@ footer {padding-top:32px;padding-bottom:32px}
  .standard-inner > img,.footer-inner > div:first-child {width:100%}
  .fabric-card > div {padding-top:14px}
  .site-head {padding-top:16px;padding-bottom:16px}
- .site-head nav {gap:10px}
+ .site-head nav {gap:10px;flex-wrap:wrap}
 }
+/* Language links and the right-to-left Arabic edition */
+.site-head nav .lang-switch {flex-wrap:nowrap;gap:14px;font-size:13px;font-weight:600}
+.lang-switch a {text-decoration:none}
+.lang-switch a:hover {text-decoration:underline}
+.lang-switch [aria-current] {color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+[dir="rtl"] .copy-area td,[dir="rtl"] .copy-area th {text-align:right}
+html[lang="ar"] :is(h1,h2,h3,p,a,li,td,th,span,strong,figcaption):not(.brand):not(.footer-brand) {font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif!important;letter-spacing:0!important}
+html[lang="ar"] :is(h1,h2,h3) {line-height:1.35!important}
+html[lang="ar"] :is(.card-label,.eyebrow) {text-transform:none!important}

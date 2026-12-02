@@ -19,3 +19,16 @@ WordPress 的 `publish_page` 通知会启动 “Publish GH-Fabric”。通知只
 发布通知的接收地址保存在 WordPress 后台的 [Webhooks 设置](https://ghfabriccom.wordpress.com/wp-admin/options-general.php?page=webhooks)。对应的 GitHub 凭据只限本仓库的 Actions；它和通知校验值储存在此 Worker 的加密设置中。访客访问页面与图片时继续使用静态托管。
 
 网站的旧跳转规则名为 `Restore WordPress website`。如果需要恢复旧站，可以在 Cloudflare 重新启用这条规则。域名邮箱记录和卫浴站单独管理。
+
+## 多语言版本（西班牙语 / 法语 / 阿拉伯语）
+
+英文页面之外，网站还发布西班牙语 `/es/`、法语 `/fr/`、阿拉伯语 `/ar/` 三个版本，阿拉伯语从右向左排版。这三个版本不在 WordPress 里另建页面，而是构建时把英文页面逐句换成译文：页面结构、图片、产品目录仍然完全跟着 WordPress，只有文字按 `i18n/es.json`、`i18n/fr.json`、`i18n/ar.json` 里的词典替换。每个页面都带 hreflang 互指链接和语言切换，`sitemap.xml` 也列出所有语言版本。`new collection` 档案页只有图片，保持英文。
+
+上新或改文案后：
+
+1. 照常在 WordPress 发布英文页面。新页面在有译文之前只以英文发布，不会出现在 `/es/` `/fr/` `/ar/`，也不影响英文发布。
+2. 构建日志会列出 “Translations still to add”，每行是语言、页面和还没有译文的英文原句。
+3. 在对应语言的 `strings` 里加一行 `"英文原句": "译文"`，标题、款名、说明、图片说明按页面上的英文原句逐字对应，款号和克重不用翻译。新页面的款名（`<h1>`）有了译文，该页面的这个语言版本才会生成。
+4. 提交到 `master` 会自动发布。本地用 `npm test` 检查，它只用保存的样例页面，不访问 WordPress。
+
+WhatsApp 索样按钮里预填的消息也一起翻译（词典里的 `wa`），客户点开看到的是自己的语言。新增语言时，在 `i18n/locales.mjs` 加一行并新建同名词典即可。译文发布前建议请母语者通读一遍。

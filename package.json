@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
+    "test": "node scripts/test-i18n.mjs",
     "revision": "node scripts/revision.mjs"
   },
   "dependencies": {

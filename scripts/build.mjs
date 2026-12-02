@@ -4,6 +4,7 @@ import { load } from 'cheerio';
 import { get, live, pagePath, readPublication, source } from './cms.mjs';
 import { imageLibrary, uploadUrl } from './media.mjs';
 import { esc, layout, portable, swatch, text } from './markup.mjs';
+import { localize } from './localize.mjs';
 
 const root=resolve('.');
 const staging=await mkdtemp(join(root,'.gh-build-'));
@@ -115,6 +116,8 @@ try {
   await writeFile(join(staging,'_headers'),'/media/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
   await writeFile(join(staging,'_redirects'),`/wp-admin ${source}/wp-admin/ 302\n/wp-admin/* ${source}/wp-admin/:splat 302\n/wp-login.php ${source}/wp-login.php 302\n/wp-content/uploads/* ${source}/wp-content/uploads/:splat 302\n`);
   await writeFile(join(staging,'publication.json'),JSON.stringify({revision,pages:prepared.map(p=>({id:p.page.id,path:p.page.path,modified:p.page.modified_gmt})),products:products.map(p=>p.page.path)})+'\n');
+  // Spanish, French and Arabic editions of the pages above, plus language links and the multilingual sitemap.
+  await localize({root:staging,paths});
   await rm(join(root,'dist'),{recursive:true,force:true});
   await rename(staging,join(root,'dist'));
   console.log(`Built ${paths.length} pages including ${products.length} products and ${media.count()} locally hosted images.`);
