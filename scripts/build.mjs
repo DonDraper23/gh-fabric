@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { load } from 'cheerio';
 import { get, live, pagePath, readPublication, source } from './cms.mjs';
 import { imageLibrary, uploadUrl } from './media.mjs';
-import { esc, layout, portable, swatch, text } from './markup.mjs';
+import { esc, layout, orderBasics, portable, swatch, text } from './markup.mjs';
 import { localize } from './localize.mjs';
 import { addStructuredData } from './structured.mjs';
 
@@ -105,10 +105,10 @@ try {
   originalMain.find('a[href]').each((_,a)=>{const el=home(a),path=pagePath(el.attr('href'));if(originalCards.has(path)&&!knownPaths.has(path))el.attr('href','/#fabrics');});
   const cleanHome=load(await portable(originalMain.html(),media),null,false);
   cleanHome('#catalogue-slot').replaceWith(`<div class="fabric-grid">${products.map(p=>card(p,originalCards.get(p.page.path))).join('')}</div>`);
-  await save('/','GH-Fabric','Discover womenswear fabrics from Keqiao, Shaoxing. Explore two-tone Plasma and printed rayon, and request a fabric swatch on WhatsApp.',cleanHome.html(),heroImage?.social,icon,archive);
+  await save('/','GH-Fabric','Discover womenswear fabrics from Keqiao, Shaoxing. Explore two-tone Plasma and printed rayon, and request a fabric swatch on WhatsApp.',cleanHome.html()+orderBasics(),heroImage?.social,icon,archive);
   for(const p of prepared) {
     if(p.page.path==='/')continue;
-    await save(p.page.path,p.title,p.description,p.body,p.image?.social,icon,archive);
+    await save(p.page.path,p.title,p.description,p.product?p.body+orderBasics():p.body,p.image?.social,icon,archive);
   }
   await save('/404.html','Page not found','Browse the current GH-Fabric collection.',`<div class="copy-area"><h1>Page not found</h1><p><a href="/#fabrics">Browse the fabric collection</a></p></div>`,null,icon,archive);
   await cp(join(root,'site.css'),join(staging,'site.css'));

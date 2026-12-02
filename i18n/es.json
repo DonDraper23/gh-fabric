@@ -15,6 +15,15 @@
     {"re": "^Original design sheet · (.+)$", "to": "Hoja de diseño original · {1}"}
   ],
   "strings": {
+    "Order basics": "Condiciones básicas del pedido",
+    "Minimum order": "Pedido mínimo",
+    "2,000 m per colour": "2000 m por color",
+    "Samples": "Muestras",
+    "Freight collect: the recipient pays the shipping": "Flete por cobrar: el destinatario paga el envío",
+    "Bulk lead time": "Plazo de entrega de pedidos grandes",
+    "Usually 30 days": "Normalmente 30 días",
+    "Price": "Precio",
+    "Quoted per request. Prices change, so we confirm the current price when you enquire.": "Se cotiza según cada consulta. Los precios cambian, por eso confirmamos el precio vigente cuando nos escribe.",
     "Skip to content": "Saltar al contenido",
     "Main navigation": "Navegación principal",
     "Fabrics": "Telas",

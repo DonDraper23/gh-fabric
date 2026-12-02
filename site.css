@@ -62,3 +62,12 @@ footer {padding-top:32px;padding-bottom:32px}
 html[lang="ar"] :is(h1,h2,h3,p,a,li,td,th,span,strong,figcaption):not(.brand):not(.footer-brand) {font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif!important;letter-spacing:0!important}
 html[lang="ar"] :is(h1,h2,h3) {line-height:1.35!important}
 html[lang="ar"] :is(.card-label,.eyebrow) {text-transform:none!important}
+/* Order basics: minimum order, samples, lead time and how prices work */
+.trade-terms {border-top:1px solid #d5d3c8;padding:36px 5%}
+.trade-inner {max-width:var(--limit);margin:auto}
+.trade-terms h2 {margin:0 0 18px;font:400 clamp(1.6rem,2.3vw,2.05rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+.trade-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.trade-grid p {margin:0;font-size:16px;color:var(--muted)}
+.trade-grid strong {display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.trade-grid br {display:none}
+@media(max-width:781px){.trade-grid {grid-template-columns:1fr;gap:16px}}

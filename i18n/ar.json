@@ -15,6 +15,15 @@
     {"re": "^Original design sheet · (.+)$", "to": "ورقة التصميم الأصلية · {1}"}
   ],
   "strings": {
+    "Order basics": "أساسيات الطلب",
+    "Minimum order": "الحد الأدنى للطلب",
+    "2,000 m per colour": "2000 متر لكل لون",
+    "Samples": "العينات",
+    "Freight collect: the recipient pays the shipping": "الشحن على المستلم: يدفع المستلم تكلفة الشحن",
+    "Bulk lead time": "مدة التسليم للكميات الكبيرة",
+    "Usually 30 days": "عادةً 30 يومًا",
+    "Price": "السعر",
+    "Quoted per request. Prices change, so we confirm the current price when you enquire.": "يُحدَّد السعر لكل طلب. الأسعار تتغيّر، لذا نؤكد السعر الحالي عند استفسارك.",
     "Skip to content": "انتقل إلى المحتوى",
     "Main navigation": "التنقل الرئيسي",
     "Fabrics": "الأقمشة",

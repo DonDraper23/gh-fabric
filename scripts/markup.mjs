@@ -1,9 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { live, source } from './cms.mjs';
 import { uploadUrl } from './media.mjs';
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const text = html => load(html || '',null,false).text().replace(/\s+/g,' ').trim();
+// Terms that stay the same from order to order. They live in content/order-terms.json; prices are never listed
+// because they change, so the price line only says that each request is quoted.
+const terms=JSON.parse(readFileSync(new URL('../content/order-terms.json',import.meta.url),'utf8'));
+export const orderBasics=()=>`<section class="trade-terms"><div class="trade-inner"><h2>${esc(terms.heading)}</h2><div class="trade-grid">${terms.items.map(item=>`<p><strong>${esc(item.label)}</strong><br>${esc(item.value)}</p>`).join('')}</div></div></section>`;
 export const swatch = (name='') => 'https://wa.me/8613967549919?text=' + encodeURIComponent([
   name ? `Hi GH-Fabric, I would like to request a swatch of ${name}.` : 'Hi GH-Fabric, I would like to request a fabric swatch.',
   ...(!name?['Fabric name, reference or post link: ']:[]), 'Shade / photo: ', 'Estimated quantity (m): ', 'Destination: '

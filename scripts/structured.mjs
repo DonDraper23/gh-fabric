@@ -26,6 +26,7 @@ const isCode = value => /^[A-Z]{2,}[A-Z0-9-]*\d{3,}$/.test(value);
 function details($) {
   const pairs = [];
   $('main p').each((_, node) => {
+    if ($(node).closest('.trade-terms').length) return;
     const el = $(node), label = clean(el.children('strong').first().text());
     if (!label || !el.children('br').length) return;
     const value = clean(el.clone().children('strong').remove().end().text());

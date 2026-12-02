@@ -39,6 +39,7 @@ for(const path of paths) {
 // Structured data: company details on every home page, product details on every product page, never a price.
 const structured=async(path,{home,product})=>{
   const $=load(await readFile(join(root,path,'index.html'),'utf8'));
+  assert.equal($('.trade-terms').length,home||product?1:0,`Order basics on ${path}`);
   const scripts=$('script[type="application/ld+json"]');
   if(!home&&!product){assert.equal(scripts.length,0,`No structured data expected on ${path}`);return;}
   assert.equal(scripts.length,1,`One structured data block on ${path}`);

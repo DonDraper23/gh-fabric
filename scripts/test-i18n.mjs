@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { localize } from './localize.mjs';
+import { orderBasics } from './markup.mjs';
 import { addStructuredData } from './structured.mjs';
 
 // Runs the language editions against saved copies of the English pages (test/fixtures/dist),
@@ -21,6 +22,11 @@ async function prepare() {
   await cp(fixtures, dist, {recursive: true});
   const publication = JSON.parse(await readFile(join(dist, 'publication.json'), 'utf8'));
   const paths = ['/', ...publication.pages.map(p => p.path)];
+  // The build adds the order basics to the home page and to every product before localizing.
+  for (const path of ['/', ...publication.products]) {
+    const file = join(dist, path, 'index.html');
+    await writeFile(file, (await readFile(file, 'utf8')).replace('</main>', orderBasics() + '</main>'));
+  }
   // check.mjs also confirms that every referenced image exists.
   for (const path of paths) {
     const html = await readFile(join(dist, path, 'index.html'), 'utf8');
@@ -56,7 +62,12 @@ async function prepare() {
     assert(whatsapp(esPlasma).some(text => text.includes('Color / foto: Foto de pliegues violeta')));
     assert(whatsapp(esPlasma).some(text => text.includes('muestra de Plasma bicolor.')));
 
+    assert.match(es('.trade-terms').text(), /Pedido mínimo2000 m por color/);
+    assert.match(es('.trade-terms').text(), /Normalmente 30 días/);
+    assert.match(esPlasma('.trade-terms').text(), /Flete por cobrar: el destinatario paga el envío/);
+
     const frBlush = await read(dist, '/fr/blush-floral-rayon-yjaedf0058/');
+    assert.match(frBlush('.trade-terms').text(), /Commande minimale2000 m par coloris/);
     assert.equal(frBlush('title').text(), 'Viscose fleurie rose poudré – YJAEDF0058 – GH-Fabric');
     assert(whatsapp(frBlush).every(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon')));
     assert(whatsapp(frBlush).some(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon de Viscose fleurie rose poudré – YJAEDF0058.')));
@@ -66,6 +77,7 @@ async function prepare() {
     const ar = await read(dist, '/ar/sand-botanical-rayon-yjaedx7089/');
     assert.equal(ar('html').attr('lang'), 'ar');
     assert.equal(ar('html').attr('dir'), 'rtl');
+    assert.match(ar('.trade-terms h2').text(), /أساسيات الطلب/);
     assert.equal(ar('footer a[href^="mailto:"]').attr('dir'), 'ltr');
     assert.equal(ar('main a[href="/ar/#fabrics"]').first().text(), '→ جميع الأقمشة');
     assert.equal(ar('.lang-switch [aria-current]').text(), 'العربية');
@@ -98,6 +110,7 @@ async function prepare() {
     assert(blush.image.startsWith('https://gh-fabric.com/media/'));
     assert(blush.additionalProperty.some(p => p.name === 'Published swatch weight' && p.value === '110 g/m²'));
     assert(!('offers' in blush), 'prices change per order, so no offer is published');
+    assert(!blush.additionalProperty.some(p => /Minimum|Price|Samples|lead time/i.test(p.name)), 'order terms are not product properties');
     const esBlush = graph(await read(dist, '/es/blush-floral-rayon-yjaedf0058/'))[0];
     assert.equal(esBlush.name, 'Rayón floral rosa pálido');
     assert.equal(esBlush.sku, 'YJAEDF0058');

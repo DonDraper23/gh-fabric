@@ -15,6 +15,15 @@
     {"re": "^Original design sheet · (.+)$", "to": "Fiche design originale · {1}"}
   ],
   "strings": {
+    "Order basics": "L’essentiel pour commander",
+    "Minimum order": "Commande minimale",
+    "2,000 m per colour": "2000 m par coloris",
+    "Samples": "Échantillons",
+    "Freight collect: the recipient pays the shipping": "Port dû : le destinataire paie l’expédition",
+    "Bulk lead time": "Délai pour les grosses commandes",
+    "Usually 30 days": "Généralement 30 jours",
+    "Price": "Prix",
+    "Quoted per request. Prices change, so we confirm the current price when you enquire.": "Prix communiqué sur demande. Les prix évoluent : nous confirmons le prix en vigueur lors de votre demande.",
     "Skip to content": "Aller au contenu",
     "Main navigation": "Navigation principale",
     "Fabrics": "Tissus",
