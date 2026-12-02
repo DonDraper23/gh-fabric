@@ -33,7 +33,10 @@ for(const path of paths) {
   }
   if(path==='/'){
     for(const product of publication.products)assert($('#fabrics a').toArray().some(x=>$(x).attr('href')===product),`Catalogue link ${product}`);
-    assert.equal($('#samples').length,1);
+    for(const id of ['fabrics','how','contact'])assert.equal($('#'+id).length,1,`Home section #${id}`);
+    assert.equal($('.hero h1').length,1);
+    assert($('#fabrics .fabric-group').length>=1,'The catalogue is grouped by womenswear and menswear');
+    assert($('.trade-terms').length===1&&$('.sticky-cta a[href^="https://wa.me/"]').length===1);
   }
 }
 // Structured data: company details on every home page, product details on every product page, never a price.
@@ -103,6 +106,14 @@ for(const page of i18n.pages) {
   const source=await hreflangs(page.source);
   assert(source.some(a=>a.hreflang===language.htmlLang&&a.href===url),`English page ${page.source} does not link to ${page.path}`);
   assert.deepEqual(own.map(a=>a.href).sort(),source.map(a=>a.href).sort(),`Same language links on ${page.path} and ${page.source}`);
+}
+// Promises to the owner: no page mentions Algeria, and no price is ever shown (prices change with every order).
+const forbidden=[[/alg[eé]r|argelia|الجزائر/i,'Algeria'],[/(?:US\$|[$€£¥]|\b(?:USD|EUR|RMB|CNY)\b)\s?\d|\d\s?(?:USD|EUR|RMB|CNY)\b/i,'a price']];
+for(const path of [...paths,...i18n.pages.map(p=>p.path)]) {
+  const $=load(await readFile(join(root,path,'index.html'),'utf8'));
+  const meta=$('meta[name="description"],meta[property="og:description"],meta[property="og:title"]').toArray().map(m=>$(m).attr('content')).join(' ');
+  $('script,style').remove();
+  for(const [pattern,what] of forbidden)assert(!pattern.test($.text()+' '+meta),`${path} must not mention ${what}`);
 }
 for(const language of i18n.languages)assert(i18n.pages.some(p=>p.lang===language.code&&p.source==='/'),`${language.code} home page`);
 await Promise.all([...media].map(p=>access(join(root,p))));

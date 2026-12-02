@@ -22,8 +22,8 @@ async function prepare() {
   await cp(fixtures, dist, {recursive: true});
   const publication = JSON.parse(await readFile(join(dist, 'publication.json'), 'utf8'));
   const paths = ['/', ...publication.pages.map(p => p.path)];
-  // The build adds the order basics to the home page and to every product before localizing.
-  for (const path of ['/', ...publication.products]) {
+  // The home page already carries its order basics; the build adds them to every product before localizing.
+  for (const path of publication.products) {
     const file = join(dist, path, 'index.html');
     await writeFile(file, (await readFile(file, 'utf8')).replace('</main>', orderBasics() + '</main>'));
   }
@@ -50,7 +50,7 @@ async function prepare() {
     const es = await read(dist, '/es/');
     assert.equal(es('html').attr('lang'), 'es');
     assert.equal(es('html').attr('dir'), 'ltr');
-    assert.equal(es('h1').text(), 'Telas para ropa de mujer desde Keqiao');
+    assert.equal(es('h1').text(), 'Telas para fabricantes de ropa de mujer y de hombre');
     assert.equal(es('link[rel="canonical"]').attr('href'), 'https://gh-fabric.com/es/');
     assert.equal(es('.brand').attr('href'), '/es/');
     assert(es('#fabrics a').toArray().some(a => es(a).attr('href') === '/es/plasma-two-tone/'), 'cards link to the Spanish product pages');
@@ -62,17 +62,36 @@ async function prepare() {
     assert(whatsapp(esPlasma).some(text => text.includes('Color / foto: Foto de pliegues violeta')));
     assert(whatsapp(esPlasma).some(text => text.includes('muestra de Plasma bicolor.')));
 
-    assert.match(es('.trade-terms').text(), /Pedido mínimo2000 m por color/);
+    assert.match(es('.trade-terms').text(), /Pedido mínimoUnos 2000 m por color/);
     assert.match(es('.trade-terms').text(), /Normalmente 30 días/);
     assert.match(esPlasma('.trade-terms').text(), /Flete por cobrar: el destinatario paga el envío/);
 
     const frBlush = await read(dist, '/fr/blush-floral-rayon-yjaedf0058/');
-    assert.match(frBlush('.trade-terms').text(), /Commande minimale2000 m par coloris/);
+    assert.match(frBlush('.trade-terms').text(), /Commande minimaleEnviron 2000 m par coloris/);
     assert.equal(frBlush('title').text(), 'Viscose fleurie rose poudré – YJAEDF0058 – GH-Fabric');
     assert(whatsapp(frBlush).every(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon')));
     assert(whatsapp(frBlush).some(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon de Viscose fleurie rose poudré – YJAEDF0058.')));
     assert.equal(frBlush('img[alt]').first().attr('alt').startsWith('Fiche design originale'), true);
     assert.match(frBlush.text(), /Fiche design originale · YJAEDF0058/);
+
+    // Home page: audience first, womenswear and menswear groups, and the TR menswear card in every language.
+    const groups = $ => $('.fabric-group').toArray().map(g => $(g).attr('data-group'));
+    assert.deepEqual(groups(es), ['womenswear', 'menswear'], 'Spanish leads with womenswear');
+    const fr = await read(dist, '/fr/');
+    assert.equal(fr('h1').text(), 'Tissus pour fabricants de vêtements homme et femme');
+    assert.deepEqual(groups(fr), ['menswear', 'womenswear'], 'French leads with the TR menswear fabric');
+    assert.match(fr('[data-group="menswear"]').text(), /Tissu TR.*Tissu polyester-viscose pour vêtements homme/);
+    assert(whatsapp(fr).some(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon de Tissu TR.')));
+    assert.deepEqual(['#fabrics', '#how', '#contact'].map(id => fr(id).length), [1, 1, 1]);
+    assert.equal(fr('.sticky-cta a').length, 1);
+    const arHome = await read(dist, '/ar/');
+    assert.equal(arHome('html').attr('dir'), 'rtl');
+    assert.deepEqual(groups(arHome), ['womenswear', 'menswear']);
+    assert.match(arHome('[data-group="menswear"]').text(), /قماش TR/);
+    assert.match(arHome('.trade-terms').text(), /نحو 2000 متر لكل لون/);
+    assert.equal(es('.hero .button').first().text(), 'Solicitar muestras por WhatsApp');
+    assert.deepEqual(es('header nav div').first().find('a').toArray().map(a => es(a).attr('href')), ['/es/#fabrics', '/es/#how', '/es/#contact']);
+    assert(!/Algeri|Algérie|Argelia|الجزائر/i.test(fr.text() + es.text() + arHome.text()), 'no edition mentions Algeria');
 
     const ar = await read(dist, '/ar/sand-botanical-rayon-yjaedx7089/');
     assert.equal(ar('html').attr('lang'), 'ar');

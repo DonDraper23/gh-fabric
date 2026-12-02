@@ -3,3 +3,5 @@ dist/
 .gh-build-*/
 .wrangler/
 .DS_Store
+
+!test/fixtures/dist/

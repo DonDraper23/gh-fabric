@@ -20,6 +20,17 @@ WordPress 的 `publish_page` 通知会启动 “Publish GH-Fabric”。通知只
 
 网站的旧跳转规则名为 `Restore WordPress website`。如果需要恢复旧站，可以在 Cloudflare 重新启用这条规则。域名邮箱记录和卫浴站单独管理。
 
+## 首页内容（content/home.json）
+
+首页的文字不再来自 WordPress，而是写在仓库的 `content/home.json`：标题、面向谁、女装/男装分组、下单流程、联系方式都在这一个文件里，页面样式在 `site.css`，生成逻辑在 `scripts/home.mjs`。只有首页的两张照片（封面、样布排列）和面料目录里的款式仍然取自 WordPress。订单要点（起订量、样品、交期、价格说明）在 `content/order-terms.json`，首页和每个产品页共用。
+
+- 改文案：改 `content/home.json`，同时在 `i18n/es.json`、`i18n/fr.json`、`i18n/ar.json` 里加上对应的新英文原句的译文（`npm test` 会检查是否漏译）。
+- 男装面料：目前首页“男装”区有一张 TR 面料卡，只写了已确认的信息（涤粘、男装、可索样）。拿到型号、成分、克重、门幅、颜色后，在 WordPress 新建 TR 的产品页，再把该页面路径写进 `catalogue.menswearPages`，并删去 `catalogue.menswearCards` 里的占位卡。
+- 信任信息（工厂/贸易公司、成立年份、检测报告、发货国家）：写进 `trust.items`，有内容时首页才会出现“Who you are buying from”一节，空着就不显示。
+- 法语版首页把男装区放在最前（`i18n/locales.mjs` 的 `leadGroup`），西语和阿语版先女装后男装。
+- 网站任何一页都不应出现价格或阿尔及利亚字样，`npm run check` 会逐页检查。
+- 只改 `content/` 或 `i18n/` 不会自动触发发布（发布流程只监视 `scripts/`、`site.css` 等）。改完后在 GitHub 的 “Publish GH-Fabric” 流程里点 “Run workflow”。
+
 ## 多语言版本（西班牙语 / 法语 / 阿拉伯语）
 
 英文页面之外，网站还发布西班牙语 `/es/`、法语 `/fr/`、阿拉伯语 `/ar/` 三个版本，阿拉伯语从右向左排版。这三个版本不在 WordPress 里另建页面，而是构建时把英文页面逐句换成译文：页面结构、图片、产品目录仍然完全跟着 WordPress，只有文字按 `i18n/es.json`、`i18n/fr.json`、`i18n/ar.json` 里的词典替换。每个页面都带 hreflang 互指链接和语言切换，`sitemap.xml` 也列出所有语言版本。`new collection` 档案页只有图片，保持英文。

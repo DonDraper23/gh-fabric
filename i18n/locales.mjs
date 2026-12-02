@@ -1,9 +1,11 @@
 // Languages published in addition to English (English stays at the site root).
 // Each language reads its dictionary from i18n/<code>.json and is built under /<code>/.
 // To add a language, add an entry here and create the matching dictionary.
+// leadGroup lists that fabric group first on the home page (the English page and the others lead with womenswear):
+// French is read mostly in Morocco, where the TR menswear fabric is the main interest.
 export const locales = [
   {code: 'es', htmlLang: 'es', ogLocale: 'es_LA', dir: 'ltr', name: 'Español'},
-  {code: 'fr', htmlLang: 'fr', ogLocale: 'fr_FR', dir: 'ltr', name: 'Français'},
+  {code: 'fr', htmlLang: 'fr', ogLocale: 'fr_FR', dir: 'ltr', name: 'Français', leadGroup: 'menswear'},
   {code: 'ar', htmlLang: 'ar', ogLocale: 'ar_AR', dir: 'rtl', name: 'العربية'}
 ];
 

@@ -178,6 +178,10 @@ export async function localize({root, paths, strict = process.env.GHF_I18N_STRIC
         else $(el).attr('href', local(href));
       });
       if (locale.dir === 'rtl') $('footer a[href^="mailto:"], footer a[href^="https://wa.me/"]').attr('dir', 'ltr');
+      if (locale.leadGroup) {
+        const lead = $(`.fabric-group[data-group="${locale.leadGroup}"]`), first = $('.fabric-group').first();
+        if (lead.length && first.length && first.attr('data-group') !== locale.leadGroup) lead.insertBefore(first);
+      }
 
       switcher($, locale.code, path, locale.ui?.language || 'Language');
       addAlternates($, path);

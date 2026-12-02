@@ -24,7 +24,7 @@ a:hover {text-decoration-thickness:2px}
 .fabric-card > a {display:block}
 .fabric-card img {width:100%;aspect-ratio:1.24;object-fit:cover;background:#eae6dd}
 .fabric-card > div {padding-top:18px}
-.fabric-card h3,.standard-hero h1,.copy-area h1,.copy-area h2 {margin:0 0 14px;font:400 clamp(1.6rem,2.3vw,2.05rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+.fabric-card :is(h3,h4),.standard-hero h1,.copy-area h1,.copy-area h2 {margin:0 0 14px;font:400 clamp(1.6rem,2.3vw,2.05rem)/1.1 Georgia,serif;letter-spacing:-.035em}
 .fabric-card p {font-size:16px;color:var(--muted);margin:0 0 12px}
 .card-label,.eyebrow {color:var(--green);font:700 12px/1.6 Arial,sans-serif;letter-spacing:1.3px;margin:0 0 12px}
 .fabric-card .card-label {font-size:12px;color:var(--green)}
@@ -71,3 +71,60 @@ html[lang="ar"] :is(.card-label,.eyebrow) {text-transform:none!important}
 .trade-grid strong {display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
 .trade-grid br {display:none}
 @media(max-width:781px){.trade-grid {grid-template-columns:1fr;gap:16px}}
+
+/* Home page: audience, catalogue groups, ordering steps, contact */
+.inner {max-width:var(--limit);margin:auto}
+.hero {background:var(--paper);padding:56px 5% 64px}
+.hero-inner {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1 {margin:0 0 20px;font:400 clamp(2.4rem,4.6vw,4.2rem)/1.05 Georgia,serif;letter-spacing:-.035em}
+.lead {font-size:18px;color:var(--muted);max-width:34em;margin:0 0 28px}
+.actions {display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.actions > a:not(.button) {font-weight:650}
+.hero-figure {margin:0}
+.hero-figure img {width:100%;max-height:620px;object-fit:cover}
+.hero-figure figcaption {margin-top:8px;font-size:13px;color:var(--muted)}
+.trade-band {background:var(--green);color:#fff;border-top:0;padding:32px 5%}
+.trade-band h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.trade-band .trade-grid p {color:#fff;font-size:19px;line-height:1.3}
+.trade-band .trade-grid strong {color:#e4ede8;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.audience,.fabrics,.how,.trust,.contact {padding:64px 5%}
+.audience {padding-bottom:8px}
+.audience h2,.fabrics h2,.how h2,.trust h2,.contact h2 {margin:0 0 16px;font:400 clamp(1.9rem,3vw,2.6rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+.audience-inner {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,56px);align-items:start}
+.audience-inner p {margin:0;color:var(--muted)}
+.audience-boxes {display:grid;gap:14px}
+.box {border:1px solid #d5d3c8;border-radius:4px;padding:18px 20px}
+.box-quiet {background:var(--paper)}
+.box-title,.step-title {font-weight:700;margin:0 0 6px;color:var(--ink)}
+.box p:not(.box-title) {font-size:16px}
+.section-intro {margin:0 0 32px;color:var(--muted)}
+.group-title {margin:0 0 16px;font:400 26px/1.2 Georgia,serif;letter-spacing:-.02em}
+.fabric-group + .fabric-group {margin-top:48px}
+.fabric-card-plain .plain-tile {display:flex;align-items:center;justify-content:center;aspect-ratio:1.24;background:#3b4a5a;color:#fff;font:400 64px/1 Georgia,serif;letter-spacing:-.02em}
+.how {background:var(--paper)}
+.steps {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps p {margin:0;color:var(--muted);font-size:16px}
+.steps .step-title {color:var(--ink);font-size:17px}
+.step-no {display:block;font:400 44px/1 Georgia,serif;color:var(--green);margin-bottom:10px}
+.trust-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trust-grid p:not(.step-title) {margin:0;color:var(--muted);font-size:16px}
+.contact {background:var(--green);color:#fff}
+.contact-inner {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,56px);align-items:center}
+.contact-inner:not(:has(.contact-photo)) {grid-template-columns:minmax(0,1fr)}
+.contact h2 {color:#fff}
+.contact p {margin:0 0 18px;color:#e4ede8}
+.contact a:not(.button) {color:#fff}
+.contact-photo img {width:100%;border-radius:4px}
+.contact-lines,.contact-note {font-size:15px}
+.contact-note {opacity:.9}
+.button-light {background:#fff;color:var(--green)}
+.sticky-cta {display:none}
+@media(max-width:860px){
+ .hero {padding:36px 5% 44px}
+ .hero-inner,.audience-inner,.contact-inner,.trust-grid {grid-template-columns:minmax(0,1fr)}
+ .steps {grid-template-columns:minmax(0,1fr)}
+ .audience,.fabrics,.how,.trust,.contact {padding-top:44px;padding-bottom:44px}
+ .sticky-cta {display:block;position:sticky;bottom:0;padding:10px 5%;background:var(--white);border-top:1px solid #d5d3c8;z-index:3}
+ .sticky-cta .button {display:block;text-align:center}
+}
+[dir="rtl"] .hero-figure figcaption {text-align:right}

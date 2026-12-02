@@ -4,6 +4,7 @@ import { load } from 'cheerio';
 import { get, live, pagePath, readPublication, source } from './cms.mjs';
 import { imageLibrary, uploadUrl } from './media.mjs';
 import { esc, layout, orderBasics, portable, swatch, text } from './markup.mjs';
+import { homeBody, homeMeta, menswearPages } from './home.mjs';
 import { localize } from './localize.mjs';
 import { addStructuredData } from './structured.mjs';
 
@@ -76,7 +77,7 @@ function card(item,original) {
   const label=/\d\s*(?:g\/m²|gsm)/i.test(editorialLabel)?(/\d\s*(?:g\/m²|gsm)/i.test(item.spec)?item.spec:''):editorialLabel;
   const copy=original?.description||description;
   const thumb=image?`<a href="${esc(page.path)}"><img src="${image.src}" srcset="${image.srcset}" sizes="(max-width: 781px) 90vw, 370px" width="${image.width}" height="${image.height}" alt="${esc(alt)}" loading="lazy" style="object-fit:${original?.fit||'contain'}"></a>`:'';
-  return `<article class="fabric-card">${thumb}<div>${label?`<p class="card-label">${esc(label)}</p>`:''}<h3>${esc(heading)}</h3>${copy?`<p>${esc(copy)}</p>`:''}<a href="${esc(page.path)}">View ${esc(heading)}</a></div></article>`;
+  return `<article class="fabric-card">${thumb}<div>${label?`<p class="card-label">${esc(label)}</p>`:''}<h4>${esc(heading)}</h4>${copy?`<p>${esc(copy)}</p>`:''}<a href="${esc(page.path)}">View ${esc(heading)}</a></div></article>`;
 }
 
 try {
@@ -92,20 +93,19 @@ try {
     return a.page.menu_order-b.page.menu_order||b.page.id-a.page.id;
   });
   const archive=pages.some(p=>p.path==='/new-collection/');
-  const heroSrc=originalMain.find('img').first().attr('src');
-  const heroImage=await media.load(heroSrc);
-  // A card can outlive a withdrawn product in the editorial home template.
-  // Rebuild the catalogue from public CMS pages instead of copying those links.
-  const catalogue=originalMain.find('#fabrics').first();
-  const slots=catalogue.find('.wp-block-columns').first();
-  if(slots.length)slots.replaceWith('<div id="catalogue-slot"></div>');
-  else if(catalogue.length)catalogue.append('<div id="catalogue-slot"></div>');
-  else originalMain.append('<section id="fabrics"><h2>Featured fabrics</h2><div id="catalogue-slot"></div></section>');
   const knownPaths=new Set(pages.map(p=>p.path));
-  originalMain.find('a[href]').each((_,a)=>{const el=home(a),path=pagePath(el.attr('href'));if(originalCards.has(path)&&!knownPaths.has(path))el.attr('href','/#fabrics');});
-  const cleanHome=load(await portable(originalMain.html(),media),null,false);
-  cleanHome('#catalogue-slot').replaceWith(`<div class="fabric-grid">${products.map(p=>card(p,originalCards.get(p.page.path))).join('')}</div>`);
-  await save('/','GH-Fabric','Discover womenswear fabrics from Keqiao, Shaoxing. Explore two-tone Plasma and printed rayon, and request a fabric swatch on WhatsApp.',cleanHome.html()+orderBasics(),heroImage?.social,icon,archive);
+  // The photographs on the editorial home page (cover and swatch rows) are reused; the words come from content/home.json.
+  const heroNode=originalMain.find('img').first();
+  const heroImage=await media.load(heroNode.attr('data-orig-file')||heroNode.attr('src'));
+  const heroColumn=heroNode.closest('.wp-block-column');
+  const heroLink=heroNode.closest('a').attr('href');
+  const heroTarget=heroLink?pagePath(heroLink):null;
+  const hero={image:heroImage,alt:heroNode.attr('alt')||'',href:heroTarget&&knownPaths.has(heroTarget)?heroTarget:null,caption:heroColumn.find('a').not(':has(img)').first().text().replace(/\s+/g,' ').trim()};
+  const swatchNode=originalMain.find('#samples img').first();
+  const swatches={image:swatchNode.length?await media.load(swatchNode.attr('data-orig-file')||swatchNode.attr('src')):null,alt:swatchNode.attr('alt')||''};
+  // Products are listed under menswear when their path is named in content/home.json; everything else is womenswear.
+  const cards=group=>products.filter(p=>menswearPages.has(p.page.path)===(group==='menswear')).map(p=>card(p,originalCards.get(p.page.path)));
+  await save('/','GH-Fabric',homeMeta.description,homeBody({hero,swatches,womenswear:cards('womenswear'),menswear:cards('menswear')}),heroImage?.social,icon,archive);
   for(const p of prepared) {
     if(p.page.path==='/')continue;
     await save(p.page.path,p.title,p.description,p.product?p.body+orderBasics():p.body,p.image?.social,icon,archive);

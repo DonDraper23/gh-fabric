@@ -8,7 +8,7 @@ export const text = html => load(html || '',null,false).text().replace(/\s+/g,' 
 // Terms that stay the same from order to order. They live in content/order-terms.json; prices are never listed
 // because they change, so the price line only says that each request is quoted.
 const terms=JSON.parse(readFileSync(new URL('../content/order-terms.json',import.meta.url),'utf8'));
-export const orderBasics=()=>`<section class="trade-terms"><div class="trade-inner"><h2>${esc(terms.heading)}</h2><div class="trade-grid">${terms.items.map(item=>`<p><strong>${esc(item.label)}</strong><br>${esc(item.value)}</p>`).join('')}</div></div></section>`;
+export const orderBasics=(variant='')=>`<section class="trade-terms${variant?` trade-${variant}`:''}"><div class="trade-inner"><h2>${esc(terms.heading)}</h2><div class="trade-grid">${terms.items.map(item=>`<p><strong>${esc(item.label)}</strong><br>${esc(item.value)}</p>`).join('')}</div></div></section>`;
 export const swatch = (name='') => 'https://wa.me/8613967549919?text=' + encodeURIComponent([
   name ? `Hi GH-Fabric, I would like to request a swatch of ${name}.` : 'Hi GH-Fabric, I would like to request a fabric swatch.',
   ...(!name?['Fabric name, reference or post link: ']:[]), 'Shade / photo: ', 'Estimated quantity (m): ', 'Destination: '
@@ -71,11 +71,11 @@ export async function portable(fragment,media) {
 
 export function layout({title,description,path,body,share,icon,archive=true}) {
   const absolute=new URL(path,live).href;
-  const heading=title==='GH-Fabric'?'GH-Fabric – Apparel fabrics and swatches from Keqiao, China':`${title} – GH-Fabric`;
+  const heading=title==='GH-Fabric'?'GH-Fabric – Fabrics for garment manufacturers from Keqiao, China':`${title} – GH-Fabric`;
   const titleTag=esc(heading), desc=esc(description), picture=share?esc(new URL(share,live).href):null;
   return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titleTag}</title><meta name="description" content="${desc}"><link rel="canonical" href="${esc(absolute)}"><meta property="og:type" content="website"><meta property="og:site_name" content="GH-Fabric"><meta property="og:title" content="${titleTag}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${esc(absolute)}">${picture?`<meta property="og:image" content="${picture}"><meta name="twitter:card" content="summary_large_image">`:''}${icon?`<link rel="icon" href="${esc(icon)}">`:''}<link rel="stylesheet" href="/site.css"></head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-head"><nav aria-label="Main navigation"><a class="brand" href="/">GH-Fabric</a><div><a href="/#fabrics">Fabrics</a><a href="/#samples">Swatches</a></div></nav></header>
+<header class="site-head"><nav aria-label="Main navigation"><a class="brand" href="/">GH-Fabric</a><div><a href="/#fabrics">Fabrics</a><a href="/#how">How we work</a><a href="/#contact">Contact</a></div></nav></header>
 <main id="content">${body}</main>
 <footer><div class="footer-inner"><div><p class="eyebrow">Keqiao · Shaoxing</p><p class="footer-brand">GH-Fabric</p><p>Room 710, Yinan Center, 1088 Jinkeqiao Avenue<br>Keqiao, Shaoxing, Zhejiang, China</p></div><div><p><a href="${esc(swatch())}">WhatsApp +86 139 6754 9919</a><br><a href="mailto:info@gh-fabric.com">info@gh-fabric.com</a></p><p><a href="https://www.instagram.com/ghfabric2011/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61557913450707">Facebook</a>${archive?' · <a href="/new-collection/">Collection archive</a>':''}</p></div></div></footer>
 </body></html>\n`;

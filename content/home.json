@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "description": "Rayon and TR fabrics for womenswear and menswear manufacturers, supplied from Keqiao, China. Orders from about 2,000 m per colour; swatches on request via WhatsApp."
+  },
+  "hero": {
+    "eyebrow": "Keqiao, Shaoxing · China",
+    "title": "Fabrics for womenswear and menswear manufacturers",
+    "lead": "Two-tone Plasma and digitally printed rayon for womenswear, TR for menswear. Supplied from Keqiao in production quantities to garment makers that import their own fabric. Orders start at about 2,000 m per colour; bulk lead time is usually 30 days.",
+    "button": "Request swatches on WhatsApp",
+    "link": "View fabrics"
+  },
+  "audience": {
+    "title": "Built for garment manufacturers that buy fabric directly",
+    "text": "We supply the people who cut and sew: factories with their own import channel, producing for their own labels, private labels or local retail.",
+    "fit": {
+      "title": "A good fit",
+      "text": "Garment factories that import fabric themselves, womenswear and menswear collections, and orders of about 2,000 m per colour or more."
+    },
+    "other": {
+      "title": "Outside our usual business",
+      "text": "Retail purchases and quantities well below the minimum order."
+    }
+  },
+  "catalogue": {
+    "title": "Current fabrics",
+    "intro": "Request swatches by reference, then confirm colour and quantity.",
+    "womenswear": "For womenswear",
+    "menswear": "For menswear",
+    "menswearPages": [],
+    "menswearCards": [
+      {
+        "tile": "TR",
+        "label": "Menswear fabric",
+        "name": "TR fabric",
+        "text": "Polyester-rayon fabric for menswear. Ask us for current references, colours and swatches.",
+        "link": "Ask about TR fabric"
+      }
+    ]
+  },
+  "how": {
+    "title": "How ordering works",
+    "steps": [
+      {"title": "Send a reference", "text": "Fabric name or photo, colour, estimated metres and destination, on WhatsApp."},
+      {"title": "Receive swatches", "text": "Swatches are sent freight collect: the recipient pays the shipping."},
+      {"title": "Confirm colour and quote", "text": "The price is quoted for your quantity."},
+      {"title": "Bulk production", "text": "Bulk lead time is usually 30 days."}
+    ]
+  },
+  "trust": {
+    "title": "Who you are buying from",
+    "items": []
+  },
+  "contact": {
+    "title": "Tell us the fabric, colour, metres and destination",
+    "text": "Send them on WhatsApp and we will come back with swatch options and a quote for your quantity.",
+    "button": "Request swatches on WhatsApp",
+    "note": "Also sourcing Prada, Turkish, SPH or Barbie fabrics? Mention the fabric name in your message."
+  }
+}
