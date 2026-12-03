@@ -64,7 +64,7 @@ async function prepare() {
 
     assert.match(es('.trade-terms').text(), /Pedido mínimoUnos 2000 m por color/);
     assert.match(es('.trade-terms').text(), /Normalmente 30 días/);
-    assert.match(esPlasma('.trade-terms').text(), /Flete por cobrar: el destinatario paga el envío/);
+    assert.match(esPlasma('.trade-terms').text(), /Envío por cuenta del destinatario/);
 
     const frBlush = await read(dist, '/fr/blush-floral-rayon-yjaedf0058/');
     assert.match(frBlush('.trade-terms').text(), /Commande minimaleEnviron 2000 m par coloris/);
