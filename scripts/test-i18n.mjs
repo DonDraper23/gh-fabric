@@ -71,8 +71,8 @@ async function prepare() {
     assert.equal(frBlush('title').text(), 'Viscose fleurie rose poudré – YJAEDF0058 – GH-Fabric');
     assert(whatsapp(frBlush).every(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon')));
     assert(whatsapp(frBlush).some(text => text.startsWith('Bonjour GH-Fabric, je souhaite demander un échantillon de Viscose fleurie rose poudré – YJAEDF0058.')));
-    assert.equal(frBlush('img[alt]').first().attr('alt').startsWith('Fiche design originale'), true);
-    assert.match(frBlush.text(), /Fiche design originale · YJAEDF0058/);
+    assert.equal(frBlush('img[alt]').first().attr('alt').startsWith('Fiche de motif originale'), true);
+    assert.match(frBlush.text(), /Fiche de motif originale · YJAEDF0058/);
 
     // Home page: audience first, womenswear and menswear groups, and the TR menswear card in every language.
     const groups = $ => $('.fabric-group').toArray().map(g => $(g).attr('data-group'));
