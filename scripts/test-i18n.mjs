@@ -6,7 +6,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { localize } from './localize.mjs';
-import { orderBasics } from './markup.mjs';
+import { buildNotes } from './notes.mjs';
+import { imageLibrary } from './media.mjs';
+import { layout, orderBasics } from './markup.mjs';
 import { addStructuredData } from './structured.mjs';
 
 // Runs the language editions against saved copies of the English pages (test/fixtures/dist),
@@ -161,6 +163,47 @@ async function prepare() {
     assert.deepEqual(fresh('.lang-switch a').toArray().map(a => fresh(a).attr('href')), ['/es/', '/fr/', '/ar/']);
   } finally {
     await rm(work, {recursive: true, force: true});
+  }
+}
+
+// 3. Generate the journal alongside the saved catalogue without reaching WordPress.
+{
+  const {work, dist, paths} = await prepare();
+  try {
+    const notes = await buildNotes(imageLibrary(dist));
+    const publication = JSON.parse(await readFile(join(dist,'publication.json'),'utf8'));
+    publication.notes = notes.pages.map(n => n.path);
+    await writeFile(join(dist,'publication.json'),JSON.stringify(publication));
+    const home = await read(dist, '/');
+    home('main').append(notes.home);
+    await writeFile(join(dist,'index.html'), home.html());
+    for (const page of notes.pages) {
+      await mkdir(join(dist,page.path),{recursive:true});
+      await writeFile(join(dist,page.path,'index.html'),layout(page));
+    }
+    const all = [...paths,...publication.notes];
+    const report = await localize({root:dist,paths:all,strict:true});
+    assert.equal(report.pages.length,12 + 3*publication.notes.length);
+    await addStructuredData({root:dist});
+    for (const prefix of ['', '/fr', '/es', '/ar']) {
+      const index = await read(dist,prefix+'/fabric-notes/');
+      const links = index('.note-teaser a').toArray().map(a=>index(a).attr('href'));
+      assert.deepEqual(links,publication.notes.slice(1).map(path=>prefix+path));
+      const front = await read(dist, prefix+'/');
+      assert.equal(front('.home-notes .note-action').attr('href'),prefix+'/fabric-notes/');
+      const weight = await read(dist,prefix+'/fabric-notes/sph-vs-plasma-satin/');
+      assert.deepEqual(weight('output').toArray().map(el=>weight(el).attr('data-gsm')),['135','170','35']);
+      assert(whatsapp(weight).some(text=>text.includes('DRM251105') && text.includes('GHBY25801')));
+      const lace = await read(dist,prefix+'/fabric-notes/lace-for-lined-dresses/');
+      assert.equal(lace('.note-samples a').length,4);
+      const expo = await read(dist,prefix+'/fabric-notes/keqiao-autumn-2026/');
+      assert(expo('figcaption').text().includes('DRM Textile'));
+      assert(whatsapp(expo).some(text=>text.includes('F166')));
+    }
+    assert.equal(publication.products.length,3);
+    execFileSync(process.execPath,[join(here,'check.mjs')],{cwd:work,stdio:'inherit'});
+  } finally {
+    await rm(work,{recursive:true,force:true});
   }
 }
 console.log('Language editions passed.');

@@ -32,7 +32,8 @@ for (let attempt = 0; current.revision !== expected.revision && attempt < 6; att
   current = await manifest(live);
 }
 assert.equal(current.revision, expected.revision, 'Cloudflare is serving the expected publication');
-const paths = new Set(['/', ...current.pages.map(page => page.path)]);
+assert.deepEqual(current.notes || [], expected.notes || [], 'Fabric Notes routes');
+const paths = new Set(['/', ...current.pages.map(page => page.path), ...(current.notes || [])]);
 const products = new Set(current.products);
 const media = new Set();
 

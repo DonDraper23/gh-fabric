@@ -6,6 +6,7 @@ import { imageLibrary, uploadUrl } from './media.mjs';
 import { esc, layout, orderBasics, portable, swatch, text } from './markup.mjs';
 import { homeBody, homeMeta, menswearPages } from './home.mjs';
 import { localize } from './localize.mjs';
+import { buildNotes } from './notes.mjs';
 import { addStructuredData } from './structured.mjs';
 
 const root=resolve('.');
@@ -105,7 +106,12 @@ try {
   const swatches={image:swatchNode.length?await media.load(swatchNode.attr('data-orig-file')||swatchNode.attr('src')):null,alt:swatchNode.attr('alt')||''};
   // Products are listed under menswear when their path is named in content/home.json; everything else is womenswear.
   const cards=group=>products.filter(p=>menswearPages.has(p.page.path)===(group==='menswear')).map(p=>card(p,originalCards.get(p.page.path)));
-  await save('/','GH-Fabric',homeMeta.description,homeBody({hero,swatches,womenswear:cards('womenswear'),menswear:cards('menswear')}),heroImage?.social,icon,archive);
+  const notes=await buildNotes(media);
+  for (const n of notes.pages) {
+    if (knownPaths.has(n.path)) throw new Error('WordPress path already used by Fabric Notes: '+n.path);
+    await save(n.path,n.title,n.description,n.body,n.share,icon,archive);
+  }
+  await save('/','GH-Fabric',homeMeta.description,homeBody({hero,swatches,notes:notes.home,womenswear:cards('womenswear'),menswear:cards('menswear')}),heroImage?.social,icon,archive);
   for(const p of prepared) {
     if(p.page.path==='/')continue;
     await save(p.page.path,p.title,p.description,p.product?p.body+orderBasics():p.body,p.image?.social,icon,archive);
@@ -116,14 +122,14 @@ try {
   await writeFile(join(staging,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p=>`<url><loc>${esc(new URL(p,live).href)}</loc></url>`).join('')}</urlset>\n`);
   await writeFile(join(staging,'_headers'),'/media/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
   await writeFile(join(staging,'_redirects'),`/wp-admin ${source}/wp-admin/ 302\n/wp-admin/* ${source}/wp-admin/:splat 302\n/wp-login.php ${source}/wp-login.php 302\n/wp-content/uploads/* ${source}/wp-content/uploads/:splat 302\n`);
-  await writeFile(join(staging,'publication.json'),JSON.stringify({revision,pages:prepared.map(p=>({id:p.page.id,path:p.page.path,modified:p.page.modified_gmt})),products:products.map(p=>p.page.path)})+'\n');
+  await writeFile(join(staging,'publication.json'),JSON.stringify({revision,notes:notes.pages.map(n=>n.path),pages:prepared.map(p=>({id:p.page.id,path:p.page.path,modified:p.page.modified_gmt})),products:products.map(p=>p.page.path)})+'\n');
   // Spanish, French and Arabic editions of the pages above, plus language links and the multilingual sitemap.
   await localize({root:staging,paths});
   // Organization, website and product data for search engines, in every language. Products never carry a price.
   await addStructuredData({root:staging});
   await rm(join(root,'dist'),{recursive:true,force:true});
   await rename(staging,join(root,'dist'));
-  console.log(`Built ${paths.length} pages including ${products.length} products and ${media.count()} locally hosted images.`);
+  console.log(`Built ${paths.length} pages including ${products.length} products and ${media.count()+notes.imageCount} locally hosted images.`);
 } catch(error) {
   await rm(staging,{recursive:true,force:true});throw error;
 }

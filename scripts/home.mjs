@@ -19,7 +19,7 @@ const group = (id, heading, cards) => cards.length
   : '';
 
 // hero: {image, alt, href, caption}; swatches: {image, alt}; womenswear / menswear: finished catalogue cards.
-export function homeBody({hero, swatches, womenswear, menswear}) {
+export function homeBody({hero, swatches, womenswear, menswear, notes = ''}) {
   const c = copy;
   const heroFigure = hero?.image
     ? `<figure class="hero-figure">${hero.href ? `<a href="${esc(hero.href)}">` : ''}${picture(hero.image, {alt: hero.alt, sizes: '(max-width: 781px) 90vw, 520px', eager: true})}${hero.href ? '</a>' : ''}${hero.caption ? `<figcaption>${hero.href ? `<a href="${esc(hero.href)}">${esc(hero.caption)}</a>` : esc(hero.caption)}</figcaption>` : ''}</figure>`
@@ -33,6 +33,7 @@ export function homeBody({hero, swatches, womenswear, menswear}) {
     orderBasics('band'),
     `<section class="audience"><div class="inner audience-inner"><div><h2>${esc(c.audience.title)}</h2><p>${esc(c.audience.text)}</p></div><div class="audience-boxes"><div class="box"><p class="box-title">${esc(c.audience.fit.title)}</p><p>${esc(c.audience.fit.text)}</p></div><div class="box box-quiet"><p class="box-title">${esc(c.audience.other.title)}</p><p>${esc(c.audience.other.text)}</p></div></div></div></section>`,
     `<section id="fabrics" class="fabrics"><div class="inner"><h2>${esc(c.catalogue.title)}</h2><p class="section-intro">${esc(c.catalogue.intro)}</p>${group('womenswear', c.catalogue.womenswear, womenswear)}${group('menswear', c.catalogue.menswear, menCards)}</div></section>`,
+    notes,
     `<section id="how" class="how"><div class="inner"><h2>${esc(c.how.title)}</h2><ol class="steps">${c.how.steps.map((step, i) => `<li><span class="step-no" aria-hidden="true">${i + 1}</span><p class="step-title">${esc(step.title)}</p><p>${esc(step.text)}</p></li>`).join('')}</ol></div></section>`,
     trust,
     `<section id="contact" class="contact"><div class="inner contact-inner">${swatches?.image ? `<div class="contact-photo">${picture(swatches.image, {alt: swatches.alt, sizes: '(max-width: 781px) 90vw, 440px'})}</div>` : ''}<div class="contact-copy"><h2>${esc(c.contact.title)}</h2><p>${esc(c.contact.text)}</p><p><a class="button button-light" href="${esc(swatch())}">${esc(c.contact.button)}</a></p><p class="contact-lines"><a href="${esc(swatch())}">WhatsApp +86 139 6754 9919</a><br><a href="mailto:info@gh-fabric.com">info@gh-fabric.com</a></p><p class="contact-note">${esc(c.contact.note)}</p></div></div></section>`,

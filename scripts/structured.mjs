@@ -87,6 +87,7 @@ export async function addStructuredData({root}) {
   const languages = ['en', ...report.languages.map(l => l.htmlLang)];
   const pages = [
     ...['/', ...publication.pages.map(p => p.path)].map(path => ({path, source: path})),
+    ...(publication.notes || []).map(path => ({path, source: path})),
     ...report.pages.map(p => ({path: p.path, source: p.source}))
   ];
   const products = new Set(publication.products);
@@ -98,6 +99,15 @@ export async function addStructuredData({root}) {
     const graph = [];
     if (homes.has(path)) graph.push(organization($, url), website($, languages, url));
     if (products.has(source)) graph.push(product($, url));
+    if (publication.notes?.includes(source) && $('article.note').length) {
+      graph.push({
+        '@type': 'Article', url, mainEntityOfPage: url, inLanguage: $('html').attr('lang'),
+        headline: clean($('main h1').text()),
+        description: $('meta[name="description"]').attr('content'),
+        image: $('meta[property="og:image"]').attr('content'),
+        author: {'@type': 'Organization', name: company.name, url: absolute('/')}
+      });
+    }
     if (!graph.length) continue;
     $('script[type="application/ld+json"]').remove();
     const json = JSON.stringify({'@context': 'https://schema.org', '@graph': graph}).replace(/</g, '\\u003c');

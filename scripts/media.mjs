@@ -21,12 +21,14 @@ export function imageLibrary(destination) {
   const images = new Map();
   let queue = Promise.resolve();
   async function convert(url) {
-    const dir = join(destination,'media');
-    await mkdir(dir,{recursive:true});
     const response = await get(url + '?w=1680');
     const mime = response.headers.get('content-type') || '';
     if (!mime.startsWith('image/')) throw new Error(`Expected an image at ${url}`);
     const data = Buffer.from(await response.arrayBuffer());
+    return render(data);
+  }
+  async function render(data) {
+    await mkdir(join(destination,'media'),{recursive:true});
     const pic = sharp(data,{limitInputPixels:65_000_000}).rotate();
     const name = sha(data).slice(0,16);
     const {data:large,info}=await pic.clone().resize({width:1440,withoutEnlargement:true}).webp({quality:86}).toBuffer({resolveWithObject:true});
@@ -52,5 +54,5 @@ export function imageLibrary(destination) {
     }
     return images.get(canonical);
   }
-  return {load,count:()=>images.size};
+  return {load,render,count:()=>images.size};
 }

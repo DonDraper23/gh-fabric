@@ -15,6 +15,10 @@ export const englishOnly = new Set(['/new-collection/']);
 // Text that is the same in every language (names, addresses, contact details).
 export const invariant = new Set([
   'GH-Fabric',
+  'SPH PD DRM251105 / Plasma Satin GHBY25801',
+  'Plasma Satin',
+  'SPH PD · 150 cm · 135 g/m²',
+  'Plasma Satin · 150 cm · 170 g/m²',
   'Instagram',
   'Facebook',
   'info@gh-fabric.com',

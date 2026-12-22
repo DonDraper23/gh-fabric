@@ -17,7 +17,7 @@ const WHATSAPP = 'https://wa.me/';
 const norm = value => value.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // Reference codes, numbers and units need no translation.
-const codeLike = text => /^[A-Z0-9\s.,·\-–—/()+@:²%|&]*$/.test(text.replace(/g\/m²/g, ''));
+const codeLike = text => /^[A-Z0-9\s.,·\-–—/()+@:²%|&]*$/.test(text.replace(/g\/m²|\bcm\b/g, ''));
 const absolute = path => new URL(path, live).href;
 const editionPath = (code, path) => `/${code}${path}`;
 

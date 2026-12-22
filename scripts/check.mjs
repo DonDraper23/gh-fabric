@@ -7,7 +7,7 @@ import { company } from './structured.mjs';
 
 const root='dist';
 const publication=JSON.parse(await readFile(join(root,'publication.json'),'utf8'));
-const paths=new Set(['/',...publication.pages.map(p=>p.path)]);
+const paths=new Set(['/',...publication.pages.map(p=>p.path),...(publication.notes||[])]);
 const media=new Set();
 for(const path of paths) {
   const markup=await readFile(join(root,path,'index.html'),'utf8');
@@ -44,6 +44,26 @@ const structured=async(path,{home,product})=>{
   const $=load(await readFile(join(root,path,'index.html'),'utf8'));
   assert.equal($('.trade-terms').length,home||product?1:0,`Order basics on ${path}`);
   const scripts=$('script[type="application/ld+json"]');
+  const note=$('article.note').length>0;
+  if(note){
+    assert.equal(scripts.length,1);
+    const [article]=JSON.parse(scripts.html())['@graph'];
+    assert.equal(article['@type'],'Article');
+    assert.equal(article.headline,$('main h1').text());
+    assert.equal(article.url,new URL(path,live).href);
+    assert.equal(article.inLanguage,$('html').attr('lang'));
+    assert.equal(new URL(article.image).origin,live);
+    media.add(new URL(article.image).pathname);
+    assert.equal($('main .note-contact a[href^="https://wa.me/"]').length,1);
+    for (const el of $('.note-samples figcaption').toArray()) {
+      const code=$(el).find('strong').text();
+      const link=new URL($(el).find('a').attr('href'));
+      assert.equal(link.host,'wa.me');
+      assert(link.searchParams.get('text').includes(code),'Incorrect swatch request for '+code);
+    }
+    assert.equal($('meta[property="og:type"]').attr('content'),'article');
+    return;
+  }
   if(!home&&!product){assert.equal(scripts.length,0,`No structured data expected on ${path}`);return;}
   assert.equal(scripts.length,1,`One structured data block on ${path}`);
   const graph=JSON.parse(scripts.html())['@graph'];
@@ -116,5 +136,18 @@ for(const path of [...paths,...i18n.pages.map(p=>p.path)]) {
   for(const [pattern,what] of forbidden)assert(!pattern.test($.text()+' '+meta),`${path} must not mention ${what}`);
 }
 for(const language of i18n.languages)assert(i18n.pages.some(p=>p.lang===language.code&&p.source==='/'),`${language.code} home page`);
+for (const path of publication.notes || []) {
+  const editions=i18n.pages.filter(page=>page.source===path);
+  assert.equal(editions.length,i18n.languages.length,'Missing translation of '+path);
+  for (const url of [path,...editions.map(p=>p.path)]) {
+    const $=load(await readFile(join(root,url,'index.html'),'utf8'));
+    assert.equal($('header.site-head a[aria-current]').length,1);
+    assert.equal($('article.note, .journal').length,1);
+    for(const link of $('a[href^="/"]').toArray()){
+      const dest=new URL($(link).attr('href'),live).pathname;
+      await access(join(root,dest,'index.html'));
+    }
+  }
+}
 await Promise.all([...media].map(p=>access(join(root,p))));
 console.log(`Verified ${paths.size} public pages, ${i18n.pages.length} translated pages, ${publication.products.length} catalogue entries and ${media.size} local image variants.`);

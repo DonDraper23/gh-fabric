@@ -43,3 +43,13 @@ WordPress 的 `publish_page` 通知会启动 “Publish GH-Fabric”。通知只
 4. 提交到 `master` 会自动发布。本地用 `npm test` 检查，它只用保存的样例页面，不访问 WordPress。
 
 WhatsApp 索样按钮里预填的消息也一起翻译（词典里的 `wa`），客户点开看到的是自己的语言。新增语言时，在 `i18n/locales.mjs` 加一行并新建同名词典即可。译文发布前建议请母语者通读一遍。
+
+## Fabric Notes 面料专栏
+
+专栏独立于 WordPress 产品目录。导航和首页会链接到 `/fabric-notes/`。现有产品、历史档案和专栏分别维护，样卡参数只描述照片中的样品。
+
+1. 将可公开、已去定位和客户资料的 JPG 放入 `content/notes/`。图片文件名用小写英文、数字或短横线，不要提交原始订单、报价或有客户信息的卡头。
+2. 在 `content/notes.json` 的 `stories` 中按展示顺序放置稿件。第一篇为主推，前三篇显示在首页。保持旧稿 `slug` 不变。首图 `image` 和配图只填文件名主体。用 `request` 指定整篇询样内容，单款链接用 `samples[].ref`。图文不能替代大货参数确认。
+3. 按英文原句补全 `i18n/{es,fr,ar}.json`，包括标题、正文、图片说明和询样短语，货号保持原样。克重对比工具只适用该篇 150 cm 宽的 135 和 170 g/m² 样卡。
+4. 在项目目录运行 `npm ci`、`npm test`、`GHF_I18N_STRICT=1 npm run build`、`npm run check`。用 `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist` 预览，打开 `http://127.0.0.1:8080/fabric-notes/`。
+5. 含专栏代码或素材的更新进入远程 master 后会触发原有发布工作流。只有本地提交不会上线。授权发布后需回读正式网站的文章、图片、语言链接和询样信息。

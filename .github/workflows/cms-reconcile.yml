@@ -5,6 +5,8 @@ on:
     branches: [master]
     paths:
       - 'scripts/**'
+      - 'content/notes.json'
+      - 'content/notes/**'
       - 'site.css'
       - 'worker.mjs'
       - 'package*.json'

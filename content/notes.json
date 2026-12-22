@@ -1,0 +1,129 @@
+{
+  "title": "Fabric Notes",
+  "intro": "From our sample table in Keqiao. Compare fabrics, read a swatch card and plan what to test before cutting.",
+  "read": "Read the story",
+  "browse": "All fabric notes",
+  "next": "Read next",
+  "contact": "Ask about these samples on WhatsApp",
+  "caption": "Sample references",
+  "calculator": {
+    "title": "Compare two cuts",
+    "label": "Length of each cut (m)",
+    "difference": "Difference",
+    "hint": "Use a length between 0.01 and 100,000 metres. Estimates use the full 150 cm width and exclude packaging.",
+    "invalid": "Enter a valid length to compare the weights."
+  },
+  "stories": [
+    {
+      "slug": "sph-vs-plasma-satin",
+      "category": "Weight guide",
+      "title": "SPH or Plasma Satin?",
+      "intro": "Both cards say 100% polyester and 150 cm wide. One says 135 GSM, the other 170. What does that mean for a three-metre cut?",
+      "image": "sph",
+      "alt": "Overlapping SPH swatches in sage, blue, ochre, rust, berry and deep teal",
+      "request": "SPH PD DRM251105 / Plasma Satin GHBY25801",
+      "blocks": [
+        {
+          "heading": "Start with one metre",
+          "text": "GSM is the weight in grams of one square metre. A metre off a roll that is 150 cm wide gives you 1.5 square metres. Using the figures on these two sample cards, that comes to 202.5 g for SPH PD and 255 g for Plasma Satin.",
+          "samples": [
+            {"image": "sph", "ref": "DRM251105", "spec": "SPH PD · 150 cm · 135 g/m²", "alt": "SPH PD colour card with pinked edges"},
+            {"image": "satin", "ref": "GHBY25801", "spec": "Plasma Satin · 150 cm · 170 g/m²", "alt": "Red Plasma Satin folded over a row of colour samples"}
+          ]
+        },
+        {
+          "heading": "What changes over three metres?",
+          "text": "The extra 35 g per square metre adds up to about 158 g across a three-metre cut. A finished dress will weigh a different amount. The cutting layout leaves offcuts, and the lining, zip and trims each add weight.",
+          "calculator": true
+        },
+        {
+          "heading": "Make the same fold in both samples",
+          "text": "For a gathered skirt, pin equal widths into the same number of gathers and hang them side by side. Check the fullness at the waist and how the folds fall at the hem. For a pale blouse, put a single layer over the proposed lining and look at it in daylight.",
+          "aside": "Ask for the two references in similar shades. Confirm the usable width, actual weight and sample availability before costing the garment."
+        }
+      ]
+    },
+    {
+      "slug": "keqiao-autumn-2026",
+      "category": "From the fair",
+      "title": "A yellow stripe at Keqiao Textile Expo",
+      "intro": "A look inside booth F166 at the 2026 autumn fair, and a way to find a fabric again when all you have is a photo.",
+      "image": "yellow",
+      "alt": "Pale yellow and white stripes curving over a fold on the sample rail",
+      "request": "Keqiao F166 · yellow stripe",
+      "blocks": [
+        {
+          "heading": "On the back rail at F166",
+          "text": "The autumn edition of Keqiao Textile Expo ran from 5 to 7 November 2026 in Shaoxing. Look just behind the table in this photo of the DRM Textile booth. Between the darker samples, a narrow strip of pale yellow catches the light.",
+          "figure": {"image": "booth", "alt": "DRM Textile booth with two rails of hanging samples around a burgundy table", "caption": "DRM Textile · F166 · Keqiao, November 2026"}
+        },
+        {
+          "heading": "What the close-up adds",
+          "text": "Lift the cloth away from the rail and the wide yellow bands separate into groups of finer lines. Across the fold, the white areas pick up a bright sheen. For a shirt, we would want to see one full stripe repeat against the front placket before choosing the placement."
+        },
+        {
+          "heading": "Did you photograph a sample here?",
+          "text": "Send the rail photo and a close-up together. Circle the piece you mean, include the hanger code if you have it, and tell us which part caught your eye. Matching the stripe spacing and matching the shine are two different requests.",
+          "aside": "For example, “I saw the pale yellow stripe at F166. Could you show one repeat beside a ruler and a short clip of the fabric moving in daylight?”"
+        }
+      ]
+    },
+    {
+      "slug": "lace-for-lined-dresses",
+      "category": "Swatch study",
+      "title": "Choosing lace for a lined dress",
+      "intro": "Four lace samples, one dress pattern. Where will the flowers fall, and how much of the lining will show through?",
+      "image": "rose",
+      "alt": "Red floral lace with ivory, red, brown and black colour options",
+      "request": "YHHA-M7831 / YHHA-M7107 / YHHA-M7254 / YHHA-M7787",
+      "blocks": [
+        {
+          "heading": "Choose the lining with the lace",
+          "text": "Place one layer of each lace over the proposed lining. Try a close colour match, then a contrasting shade. Step back to see the whole motif. In the red sample, look at the open mesh between flowers. In the white sample, follow the curve of each leaf.",
+          "samples": [
+            {"image": "rose", "ref": "YHHA-M7831", "spec": "150 cm · 192 g/m²", "alt": "Large red flowers joined by fine mesh"},
+            {"image": "leaf", "ref": "YHHA-M7107", "spec": "150 cm · 204 g/m²", "alt": "Curved white leaves with open outlines and dark red colour options"}
+          ]
+        },
+        {
+          "heading": "Put a paper pattern on the sample",
+          "text": "Trace the neckline and centre front on transparent paper. Slide it over the lace until the motif sits where you want it. Compare the small white flowers with the bold black and white scrolls. Which details disappear into the seam allowance?",
+          "samples": [
+            {"image": "flower", "ref": "YHHA-M7254", "spec": "145 cm · 210 g/m²", "alt": "White floral lace with small flowers and open spaces"},
+            {"image": "scroll", "ref": "YHHA-M7787", "spec": "150 cm · 180 g/m²", "alt": "Contrasting black and white lace with scrolling motifs"}
+          ]
+        },
+        {
+          "heading": "Check the layout before quoting",
+          "text": "One card lists 145 cm and the other three list 150 cm. Ask for the width you can actually cut and the repeat in both directions. If two skirt panels only just fit side by side, five centimetres can change the layout.",
+          "aside": "These widths and weights come from sample cards. Send the reference you prefer, your lining colour and the garment sketch so we can check the current specification."
+        }
+      ]
+    },
+    {
+      "slug": "measure-a-stripe-repeat",
+      "category": "Cutting room",
+      "title": "How to measure a stripe repeat",
+      "intro": "Three fine white lines can mark a single stripe. Here is where to put the ruler before you match a pocket to a shirt front.",
+      "image": "stripe",
+      "alt": "Groups of fine white stripes on brown fabric beside a ruler",
+      "request": "Brown triple stripe / white open stripe",
+      "blocks": [
+        {
+          "heading": "Find the same point twice",
+          "text": "On the brown swatch, start at the left edge of the first white line in a group of three. Read across to the left edge of the first line in the next identical group. The gap between two lines inside the group is only part of the repeat."
+        },
+        {
+          "heading": "Measure several repeats together",
+          "text": "Lay the cloth flat without stretching it. Keep the ruler at right angles to the stripes. If the first mark is at 2 cm and the fifth is at 10 cm, the distance spans four repeats. Divide 8 cm by four to get 2 cm per repeat. These figures illustrate the method. Measure your own swatch for the actual repeat.",
+          "figure": {"image": "open", "alt": "White swatch with alternating open and dense stripes above a ruler", "caption": "For a white-on-white stripe, use the edge of an open band as your starting point."}
+        },
+        {
+          "heading": "Match the finished pocket",
+          "text": "Fold under the pocket allowances and place the pocket on the shirt front. Align a complete group at the top edge, then check the bottom edge. If it drifts, check that the pocket and front follow the same grain.",
+          "aside": "For a matching request, send a flat photo with the ruler in view, one wider shot showing the fabric edge and a sketch marking the seams you want to match."
+        }
+      ]
+    }
+  ]
+}
