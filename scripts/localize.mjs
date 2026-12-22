@@ -71,7 +71,11 @@ function whatsapp(href, tr, locale) {
     ['Estimated quantity (m): ', wa.quantity, false],
     ['Destination: ', wa.destination, false]
   ];
-  const lines = url.searchParams.get('text').split('\n').map(line => {
+  const message = url.searchParams.get('text').split('\n');
+  const enquiry = message[0] === 'Hi GH-Fabric, could you check sample availability for the following fabrics?';
+  const lines = message.map((line, i) => {
+    if (enquiry && i === 0) return wa.availability;
+    if (enquiry && i === 1) return tr.text(line);
     if (line === 'Hi GH-Fabric, I would like to request a fabric swatch.') return wa.intro;
     const named = line.match(/^Hi GH-Fabric, I would like to request a swatch of (.+)\.$/);
     if (named) return wa.introNamed.replace('{name}', tr.title(named[1]));

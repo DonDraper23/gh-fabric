@@ -55,6 +55,10 @@ const structured=async(path,{home,product})=>{
     assert.equal(new URL(article.image).origin,live);
     media.add(new URL(article.image).pathname);
     assert.equal($('main .note-contact a[href^="https://wa.me/"]').length,1);
+    const enquiry=new URL($('.note-contact a').attr('href')).searchParams.get('text').split('\n');
+    assert.equal(enquiry.length,5,'Article asks about availability and includes references on a separate line');
+    assert.equal(enquiry[1],$('.note-contact p[dir="auto"]').text(),'Sample descriptions match the enquiry');
+    assert(enquiry[0].includes('GH-Fabric'));
     for (const el of $('.note-samples figcaption').toArray()) {
       const code=$(el).find('strong').text();
       const link=new URL($(el).find('a').attr('href'));

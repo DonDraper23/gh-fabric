@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { esc, swatch } from './markup.mjs';
+import { esc, sampleEnquiry, swatch } from './markup.mjs';
 
 const base = '/fabric-notes/';
 const route = story => base + story.slug + '/';
@@ -94,7 +94,7 @@ export async function buildNotes(media) {
       </header>
       ${s.blocks.map(block).join('')}
       <section class="note-contact"><p class="eyebrow">${esc(copy.caption)}</p>
-        <p dir="auto">${esc(s.request)}</p><a class="button" href="${esc(swatch(s.request))}">${esc(copy.contact)}</a>
+        <p dir="auto">${esc(s.request)}</p><a class="button" href="${esc(sampleEnquiry(s.request))}">${esc(copy.contact)}</a>
       </section>
       <nav class="note-next"><a href="${base}">${esc(copy.browse)}</a>
         <a class="note-action" href="${route(nextStory(i))}"><span>${esc(copy.next)}</span> <strong>${esc(nextStory(i).title)}</strong></a></nav>

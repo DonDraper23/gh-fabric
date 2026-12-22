@@ -9,10 +9,16 @@ export const text = html => load(html || '',null,false).text().replace(/\s+/g,' 
 // because they change, so the price line only says that each request is quoted.
 const terms=JSON.parse(readFileSync(new URL('../content/order-terms.json',import.meta.url),'utf8'));
 export const orderBasics=(variant='')=>`<section class="trade-terms${variant?` trade-${variant}`:''}"><div class="trade-inner"><h2>${esc(terms.heading)}</h2><div class="trade-grid">${terms.items.map(item=>`<p><strong>${esc(item.label)}</strong><br>${esc(item.value)}</p>`).join('')}</div></div></section>`;
-export const swatch = (name='') => 'https://wa.me/8613967549919?text=' + encodeURIComponent([
-  name ? `Hi GH-Fabric, I would like to request a swatch of ${name}.` : 'Hi GH-Fabric, I would like to request a fabric swatch.',
-  ...(!name?['Fabric name, reference or post link: ']:[]), 'Shade / photo: ', 'Estimated quantity (m): ', 'Destination: '
+const contactLink = lines => 'https://wa.me/8613967549919?text=' + encodeURIComponent([
+  ...lines, 'Shade / photo: ', 'Estimated quantity (m): ', 'Destination: '
 ].join('\n'));
+export const sampleEnquiry = references => contactLink([
+  'Hi GH-Fabric, could you check sample availability for the following fabrics?', references
+]);
+export const swatch = (name='') => contactLink([
+  name ? `Hi GH-Fabric, I would like to request a swatch of ${name}.` : 'Hi GH-Fabric, I would like to request a fabric swatch.',
+  ...(!name?['Fabric name, reference or post link: ']:[])
+]);
 
 const safeTags = new Set('main section article div p h1 h2 h3 h4 h5 h6 a img span br hr b strong i em u s small sup sub blockquote cite ul ol li dl dt dd figure figcaption table caption thead tbody tfoot tr th td details summary pre code mark'.split(' '));
 const safeStyle = /^(?:align-items|justify-content|aspect-ratio|background-color|color|display|flex-basis|flex-wrap|font(?:-family|-size|-style|-weight)|gap|height|width|max-width|min-width|letter-spacing|line-height|object-fit|object-position|text-align|text-decoration|text-transform|border(?:-radius)?|(?:padding|margin)(?:-(?:left|right|top|bottom))?)$/;
