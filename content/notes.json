@@ -15,6 +15,34 @@
   },
   "stories": [
     {
+      "slug": "2026-12-23-corduroy-nap-before-cutting",
+      "category": "Cutting room",
+      "title": "Why does one corduroy leg look darker?",
+      "intro": "Turning one trouser panel around can save space on a cutting layout. With corduroy, the two legs can then look like different shades, even if they came from the same roll.",
+      "image": "plum-corduroy-ga2611-22",
+      "alt": "Plum corduroy with broad raised ribs on a GH Textile sample card marked GA2611-22",
+      "request": "GA2611-22",
+      "blocks": [
+        {
+          "heading": "The ribs can fool you",
+          "text": "Look at the raised ribs on this plum corduroy. Turn the fabric half a turn and the ribs still run lengthwise. The short fibres on their surface now point the other way. This direction is called the nap. It changes how the fabric catches the light."
+        },
+        {
+          "heading": "Turn just one piece",
+          "text": "On the back of one offcut, draw two arrows side by side pointing towards the same end of the roll. Cut a small swatch around each arrow. Lay them face up with the arrows pointing the same way. Keep the light and your viewing position fixed. Rotate one swatch 180° on the table, then turn it back.",
+          "aside": "If the contrast appears and disappears as you turn the swatch, check the nap on the pattern layout. If the pieces still look different with the arrows aligned, set them aside for a shade check before cutting."
+        },
+        {
+          "heading": "What does a one-way layout cost?",
+          "text": "Use the approved sample to mark the waist-to-hem direction on each leg panel. Check the patch pockets too. Compare two layouts at the same usable width and size mix, one allowing pieces to turn and one keeping the nap consistent."
+        },
+        {
+          "heading": "Four centimetres per pair",
+          "text": "Suppose a layout for 10 pairs takes 14.2 m with pieces turned and 14.6 m with the nap running one way. The difference is 4 cm per pair, or 20 m for 500 pairs before cutting allowances. Run the comparison with your own pattern before you book the fabric."
+        }
+      ]
+    },
+    {
       "slug": "sph-vs-plasma-satin",
       "category": "Weight guide",
       "title": "SPH or Plasma Satin?",
