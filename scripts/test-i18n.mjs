@@ -199,6 +199,10 @@ async function prepare() {
       const expo = await read(dist,prefix+'/fabric-notes/keqiao-autumn-2026/');
       assert(expo('figcaption').text().includes('DRM Textile'));
       assert(whatsapp(expo).some(text=>text.includes('F166')));
+      const holiday = await read(dist,prefix+'/fabric-notes/chinese-new-year-2027-fabric-orders/');
+      assert.equal(holiday('.note-dates tbody tr').length,4);
+      const [asksDate,asksSample] = [holiday,expo].map($=>new URL($('.note-contact a').attr('href')).searchParams.get('text').split('\n')[0]);
+      assert(asksDate.includes('GH-Fabric') && asksDate !== asksSample,'The holiday article asks for a delivery date, not a sample');
     }
     assert.equal(publication.products.length,3);
     execFileSync(process.execPath,[join(here,'check.mjs')],{cwd:work,stdio:'inherit'});

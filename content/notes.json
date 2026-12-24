@@ -6,6 +6,10 @@
   "next": "Read next",
   "contact": "Ask about these samples on WhatsApp",
   "caption": "Sample references",
+  "delivery": {
+    "caption": "Delivery dates",
+    "contact": "Check a delivery date on WhatsApp"
+  },
   "calculator": {
     "title": "Compare two cuts",
     "label": "Length of each cut (m)",
@@ -14,6 +18,49 @@
     "invalid": "Enter a valid length to compare the weights."
   },
   "stories": [
+    {
+      "slug": "chinese-new-year-2027-fabric-orders",
+      "category": "Buying guide",
+      "title": "Order before or after Chinese New Year?",
+      "intro": "Chinese New Year falls on 6 February 2027. Bulk fabric usually takes us 30 days, so an order confirmed in mid-January runs into the holiday. Which side of it should yours be on?",
+      "image": "red-plasma-drape",
+      "alt": "Warm rust-red Plasma fabric draped into deep folds",
+      "enquiry": "delivery",
+      "request": "Order around Chinese New Year 2027",
+      "blocks": [
+        {
+          "heading": "Ten days can become nineteen",
+          "text": "China’s public holiday runs from 5 to 13 February. These dates count 30 days from the day you confirm colour, quantity and price, and skip the nine days of the holiday. Confirm on 10 January instead of 31 December and you are ten days later. Your fabric is nineteen days later.",
+          "dates": {
+            "head": ["Order confirmed", "Earliest ready date"],
+            "rows": [
+              ["31 December", "30 January"],
+              ["10 January", "18 February"],
+              ["20 January", "28 February"],
+              ["15 February", "17 March"]
+            ]
+          }
+        },
+        {
+          "heading": "Dyehouses keep their own calendar",
+          "text": "Treat the table as the best case. Dyehouses usually stop taking in new cloth before the public holiday begins, and they restart in stages. In 2026, a trade report said more than 80% of those in Keqiao’s main production area were running again by 3 March. That was eight days after the public holiday ended.",
+          "aside": "Each dyehouse sets its own last day for new cloth. Send us the fabric and colour, and we will check the date before you plan around it."
+        },
+        {
+          "heading": "Count back from your cutting date",
+          "text": "Say you want to cut on 15 April, and shipping and customs take 35 days. The fabric has to be ready by 11 March. Thirty days before that is 9 February, in the middle of the holiday. Skip the nine closed days and the order has to be confirmed by 31 January. Allow more time in case the dyehouse closes early, and replace the 35 days with your own figure."
+        },
+        {
+          "heading": "If Ramadan changes your working hours",
+          "text": "Ramadan is expected to begin around 8 February, two days after Chinese New Year. Eid al-Fitr should fall around 9 or 10 March. An order confirmed on 15 February would be ready about a week after Eid, before any shipping time. Approve the swatch and agree the payment in January, while people are at work on both sides."
+        },
+        {
+          "heading": "So, before or after?",
+          "text": "If the colour is approved and you have ordered the fabric before, confirm now. If you are still comparing shades, don’t rush the dyeing. Settle the swatch in January and have the order ready for when the dyehouses reopen. If a colour goes wrong in the last week of January, redyeing will probably have to wait until then.",
+          "aside": "Tell us the fabric, colour, metres, destination and the day you want to start cutting. We will tell you whether the order fits before the holiday."
+        }
+      ]
+    },
     {
       "slug": "2026-12-23-corduroy-nap-before-cutting",
       "category": "Cutting room",

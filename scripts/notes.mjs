@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { esc, sampleEnquiry, swatch } from './markup.mjs';
+import { deliveryEnquiry, esc, sampleEnquiry, swatch } from './markup.mjs';
 
 const base = '/fabric-notes/';
 const route = story => base + story.slug + '/';
@@ -37,6 +37,11 @@ function comparison(c) {
     <dl>${row('SPH PD',135)}${row('Plasma Satin',170)}${row(c.difference,35)}</dl>
     <p id="cut-hint">${esc(c.hint)}</p>
   </section><script>(${enableComparison.toString()})();</script>`;
+}
+
+function dateTable({head, rows}) {
+  return `<table class="note-dates"><thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([from, to]) => `<tr><th scope="row">${esc(from)}</th><td>${esc(to)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 export async function buildNotes(media) {
@@ -79,11 +84,16 @@ export async function buildNotes(media) {
       <div><h2>${esc(b.heading)}</h2><p>${esc(b.text)}</p></div>
       ${b.figure ? `<figure>${picture(b.figure)}<figcaption>${esc(b.figure.caption)}</figcaption></figure>` : ''}
       ${samples ? `<div class="note-samples">${samples}</div>` : ''}
+      ${b.dates ? dateTable(b.dates) : ''}
       ${b.calculator ? comparison(copy.calculator) : ''}
       ${b.aside ? `<aside>${esc(b.aside)}</aside>` : ''}
     </section>`;
   }
 
+  // Most articles ask about samples. One about timing sets "enquiry": "delivery" and asks for a date instead.
+  const ask = s => s.enquiry === 'delivery'
+    ? {...copy.delivery, href: deliveryEnquiry(s.request)}
+    : {caption: copy.caption, contact: copy.contact, href: sampleEnquiry(s.request)};
   const nextStory = i => stories[(i + 1) % stories.length];
   const articles = stories.map((s, i) => ({
     path: route(s), title: s.title, description: s.intro, share: images.get(s.image).social,
@@ -93,8 +103,8 @@ export async function buildNotes(media) {
         <h1>${esc(s.title)}</h1><p class="note-intro">${esc(s.intro)}</p></div>${picture(s,true)}
       </header>
       ${s.blocks.map(block).join('')}
-      <section class="note-contact"><p class="eyebrow">${esc(copy.caption)}</p>
-        <p dir="auto">${esc(s.request)}</p><a class="button" href="${esc(sampleEnquiry(s.request))}">${esc(copy.contact)}</a>
+      <section class="note-contact"><p class="eyebrow">${esc(ask(s).caption)}</p>
+        <p dir="auto">${esc(s.request)}</p><a class="button" href="${esc(ask(s).href)}">${esc(ask(s).contact)}</a>
       </section>
       <nav class="note-next"><a href="${base}">${esc(copy.browse)}</a>
         <a class="note-action" href="${route(nextStory(i))}"><span>${esc(copy.next)}</span> <strong>${esc(nextStory(i).title)}</strong></a></nav>

@@ -15,6 +15,9 @@ const contactLink = lines => 'https://wa.me/8613967549919?text=' + encodeURIComp
 export const sampleEnquiry = references => contactLink([
   'Hi GH-Fabric, could you check sample availability for the following fabrics?', references
 ]);
+export const deliveryEnquiry = order => contactLink([
+  'Hi GH-Fabric, could you check the delivery date for the following order?', order
+]);
 export const swatch = (name='') => contactLink([
   name ? `Hi GH-Fabric, I would like to request a swatch of ${name}.` : 'Hi GH-Fabric, I would like to request a fabric swatch.',
   ...(!name?['Fabric name, reference or post link: ']:[])
