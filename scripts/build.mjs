@@ -1,7 +1,7 @@
-import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { cp, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, relative, resolve } from 'node:path';
 import { load } from 'cheerio';
-import { get, live, pagePath, readPublication, source } from './cms.mjs';
+import { get, live, pagePath, readPublication, sha, source } from './cms.mjs';
 import { imageLibrary, uploadUrl } from './media.mjs';
 import { esc, layout, orderBasics, portable, swatch, text } from './markup.mjs';
 import { homeBody, homeMeta, menswearPages } from './home.mjs';
@@ -122,11 +122,18 @@ try {
   await writeFile(join(staging,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p=>`<url><loc>${esc(new URL(p,live).href)}</loc></url>`).join('')}</urlset>\n`);
   await writeFile(join(staging,'_headers'),'/media/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
   await writeFile(join(staging,'_redirects'),`/wp-admin ${source}/wp-admin/ 302\n/wp-admin/* ${source}/wp-admin/:splat 302\n/wp-login.php ${source}/wp-login.php 302\n/wp-content/uploads/* ${source}/wp-content/uploads/:splat 302\n`);
-  await writeFile(join(staging,'publication.json'),JSON.stringify({revision,notes:notes.pages.map(n=>n.path),pages:prepared.map(p=>({id:p.page.id,path:p.page.path,modified:p.page.modified_gmt})),products:products.map(p=>p.page.path)})+'\n');
+  const publication={revision,notes:notes.pages.map(n=>n.path),pages:prepared.map(p=>({id:p.page.id,path:p.page.path,modified:p.page.modified_gmt})),products:products.map(p=>p.page.path)};
+  const saveManifest=()=>writeFile(join(staging,'publication.json'),JSON.stringify(publication)+'\n');
+  await saveManifest();
   // Spanish, French and Arabic editions of the pages above, plus language links and the multilingual sitemap.
   await localize({root:staging,paths});
   // Organization, website and product data for search engines, in every language. Products never carry a price.
   await addStructuredData({root:staging});
+  // "revision" only follows WordPress. "build" covers every finished file, so the check after deployment also
+  // waits for changes to articles, translations and styles.
+  const files=(await readdir(staging,{recursive:true,withFileTypes:true})).filter(f=>f.isFile()&&f.name!=='publication.json').map(f=>join(f.parentPath,f.name)).sort();
+  publication.build=sha((await Promise.all(files.map(async f=>relative(staging,f)+' '+sha(await readFile(f))))).join('\n'));
+  await saveManifest();
   await rm(join(root,'dist'),{recursive:true,force:true});
   await rename(staging,join(root,'dist'));
   console.log(`Built ${paths.length} pages including ${products.length} products and ${media.count()+notes.imageCount} locally hosted images.`);

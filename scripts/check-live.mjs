@@ -27,11 +27,13 @@ const expected = process.argv.includes('--built')
   ? JSON.parse(await readFile('dist/publication.json', 'utf8'))
   : await manifest(preview);
 let current = await manifest(live);
-for (let attempt = 0; current.revision !== expected.revision && attempt < 6; attempt++) {
+// Cloudflare can serve the previous version for a moment after a deployment, so wait up to a minute.
+const arrived = () => current.revision === expected.revision && current.build === expected.build;
+for (let attempt = 0; !arrived() && attempt < 12; attempt++) {
   await delay(5000);
   current = await manifest(live);
 }
-assert.equal(current.revision, expected.revision, 'Cloudflare is serving the expected publication');
+assert(arrived(), `Cloudflare is not serving the expected publication: ${current.revision} / ${current.build}, expected ${expected.revision} / ${expected.build}`);
 assert.deepEqual(current.notes || [], expected.notes || [], 'Fabric Notes routes');
 const paths = new Set(['/', ...current.pages.map(page => page.path), ...(current.notes || [])]);
 const products = new Set(current.products);
