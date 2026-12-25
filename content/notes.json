@@ -19,6 +19,34 @@
   },
   "stories": [
     {
+      "slug": "2026-12-25-usable-width-skirt-panels",
+      "category": "Cutting room",
+      "title": "Will two skirt panels fit across 150 cm?",
+      "intro": "The olive swatch has 150 cm printed on its card. A cutting plan can hinge on the last centimetre. A strip of paper will show you where.",
+      "image": "olive-ga2611-3-width",
+      "alt": "Olive fabric in soft folds below the 150 cm width on a GH Textile sample card",
+      "request": "GA2611-3",
+      "blocks": [
+        {
+          "heading": "Where can the blade go?",
+          "text": "The card gives a width but leaves one question open. Does that figure include the selvedges? Lay the fabric flat without pulling it. Mark the first usable point on each side, clear of the selvedges and any pinholes. Measure straight across between the marks at several points along the roll."
+        },
+        {
+          "heading": "Try covering one centimetre",
+          "text": "Suppose you are cutting two rectangular skirt panels, each 74 cm wide including seam allowances. Leave a 1 cm gap between them for this example. Together they need 149 cm of usable width.",
+          "aside": "Mark out 149 cm on the table and lay the patterns side by side. Cover 1 cm along one edge with paper. At 148 cm, one panel crosses the line unless you give up some of the gap."
+        },
+        {
+          "heading": "What changes on the cutting plan?",
+          "text": "If your cutter needs that gap, keep it. At the narrower width, try pairing a large panel with a smaller size. Then try placing the large panels one after another, with smaller pieces alongside. Keep the quantities in each size the same and compare the total length of the two layouts."
+        },
+        {
+          "heading": "Give the cutting team a number",
+          "text": "Write the minimum usable width beside the approved layout. When a roll falls short, the team can set it aside for a different layout before spreading the next layer. The figures here illustrate the test. Use the widths you measure on your own rolls."
+        }
+      ]
+    },
+    {
       "slug": "chinese-new-year-2027-fabric-orders",
       "category": "Buying guide",
       "title": "Order before or after Chinese New Year?",
