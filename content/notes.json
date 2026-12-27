@@ -19,6 +19,34 @@
   },
   "stories": [
     {
+      "slug": "2026-12-28-trouser-knee-recovery",
+      "category": "Swatch study",
+      "title": "Will the new fabric bag at the knees?",
+      "intro": "A pair of trousers can look right at the first fitting and still bag at the knees after a few minutes in a chair. Before changing the pattern, check what the fabric does when you let go.",
+      "image": "gh-ga2611-2-recovery",
+      "alt": "Dark brown fabric under a GH Textile sample card showing 5% SP in the composition row",
+      "request": "GA2611-2",
+      "blocks": [
+        {
+          "heading": "Read the right line",
+          "text": "On this card, 5% SP appears in the fibre composition. That figure tells you how much of one fibre is in the blend. It cannot tell you how far the cloth will stretch or how much of that extra length will remain after you release it."
+        },
+        {
+          "heading": "Start with two equal strips",
+          "text": "Cut one strip from the approved fabric and one from the new roll. Take both in the direction that will run around the knee. Lay them flat and mark two points 100 mm apart on each. Choose a target length that both strips can reach without forcing them."
+        },
+        {
+          "heading": "Measure again after a rest",
+          "text": "For example, gently stretch each strip until the marks are 110 mm apart. Hold for 10 seconds, release and leave flat for 1 minute. If one strip now measures 101 mm between the marks and the other 104 mm, they have kept 1 mm and 4 mm of extra length respectively.",
+          "aside": "These figures illustrate a quick comparison in the sample room. The measurements are hypothetical and do not describe the swatch shown here. Agree on a test method and acceptance limits separately for bulk production."
+        },
+        {
+          "heading": "Keep the pattern fixed for the first fitting",
+          "text": "If the difference persists on fresh strips, sew a pair from the new roll using the approved pattern. Have the same person try both pairs, sit for the same length of time and stand up. Compare the knees straight away and again after a rest. If only the new pair stays baggy, review the fabric with the mill before taking width out of every size."
+        }
+      ]
+    },
+    {
       "slug": "2026-12-25-usable-width-skirt-panels",
       "category": "Cutting room",
       "title": "Will two skirt panels fit across 150 cm?",
