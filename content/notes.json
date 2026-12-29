@@ -19,6 +19,34 @@
   },
   "stories": [
     {
+      "slug": "2026-12-29-corduroy-shirt-placket",
+      "category": "Cutting room",
+      "title": "Why does a straight placket look crooked?",
+      "intro": "On the blue corduroy shown here, pick one raised rib and follow it down the cloth. On a shirt, your eye does the same thing along the button band. Even a straight row of stitches can look slanted if the rib runs away from the fold.",
+      "image": "gh-yhdx001-blue-corduroy",
+      "alt": "Blue corduroy sample YHDX001 with raised ribs beneath six numbered colour swatches",
+      "request": "YHDX001",
+      "blocks": [
+        {
+          "heading": "Start with the finished edge",
+          "text": "Try this on a straight, cut-on placket with the ribs running down the shirt. On the paper pattern, mark the fold that will form the visible front edge. Lay the pattern on the fabric as planned, keeping the grainline and nap direction unchanged."
+        },
+        {
+          "heading": "Follow the same rib",
+          "text": "Choose a rib on the body side of the fold line. Measure from the line to the centre of that rib at the top, middle and bottom. Keep the ruler square to the line. If you pick the nearest rib each time, you can miss the drift."
+        },
+        {
+          "heading": "What would you move?",
+          "text": "Suppose the gap is 6 mm at all three points. The rib and fold look parallel. If you want a different gap, slide the pattern sideways without turning it. But if the readings are 6 mm, 8 mm and 10 mm, moving the pattern sideways will not make those lines parallel.",
+          "aside": "These numbers are examples. They do not describe the blue swatch or set a production tolerance."
+        },
+        {
+          "heading": "Fold one front before cutting the stack",
+          "text": "If the gap changes on the flat cloth, recheck the grainline and try another part of the roll. If the gap only changes after folding, compare the pressed edge with the marked fold line before moving the pattern. Keep the approved front beside the cutting table so the next person can see which rib you followed."
+        }
+      ]
+    },
+    {
       "slug": "2026-12-28-trouser-knee-recovery",
       "category": "Swatch study",
       "title": "Will the new fabric bag at the knees?",
