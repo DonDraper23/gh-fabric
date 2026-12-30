@@ -19,6 +19,34 @@
   },
   "stories": [
     {
+      "slug": "2026-12-30-blouse-neckline-facing",
+      "category": "Sample room",
+      "title": "Why can you see the facing on a blouse?",
+      "intro": "On this burgundy swatch, the cloth looks darker in the fold just above the thumb. Now picture a curved line a few centimetres below a blouse neckline. Before changing the interfacing, look at what shows on the outside. Is it a band of colour or just a fine ridge?",
+      "image": "gh-ga2611-6-burgundy",
+      "alt": "GH Textile sample card GA2611-6 above burgundy fabric with a fold just above a thumb",
+      "request": "GA2611-6",
+      "blocks": [
+        {
+          "heading": "Start with one short curve",
+          "text": "Use the front neckline pattern to cut a short section of the blouse and its facing from the same fabric. Mark where the free edge of the facing will sit. That is the edge furthest from the neck. Leave it unfinished for the first check."
+        },
+        {
+          "heading": "If the whole band looks different",
+          "text": "Slip a piece of interfacing between the two layers. Try a second colour of the same interfacing, keeping the fabric, position and light the same. Look from the outside. If the contrast changes across the full width of the facing, try the less visible colour in a sewn sample.",
+          "aside": "This loose test helps you choose what to sew. The photo alone cannot tell you whether a facing will show."
+        },
+        {
+          "heading": "If only the edge leaves a line",
+          "text": "Sew two samples with the same interfacing and the same finished facing width. Overlock the free edge on one. On the other, turn it under once and stitch it down. Press both the same way and let them cool. Hang them side by side and let light fall across the edges from the side."
+        },
+        {
+          "heading": "Check the inside too",
+          "text": "If the ridge is clearer on the turned edge, try the overlocked finish on a full blouse before changing colours again. Check that the facing lies flat and stays inside when the wearer moves. Keep the approved sample so the sewing team can check both sides."
+        }
+      ]
+    },
+    {
       "slug": "2026-12-29-corduroy-shirt-placket",
       "category": "Cutting room",
       "title": "Why does a straight placket look crooked?",
