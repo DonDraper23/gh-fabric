@@ -19,6 +19,34 @@
   },
   "stories": [
     {
+      "slug": "2026-12-31-roll-length-cutting-yield",
+      "category": "Cut planning",
+      "title": "How can 24 m yield 16 garments or just 12?",
+      "intro": "The card on this brown swatch lists a width of 150 cm. Even if the cutting layout fits across the cloth, a delivery note that says 24 m still leaves a question. How many uninterrupted metres can you lay from each roll?",
+      "image": "drm251101-roll-lengths",
+      "alt": "Brown DRM251101 swatch beside a tape measure and a diagram showing four full 6 m lengths in one pair of rolls and three in the other",
+      "request": "DRM251101",
+      "blocks": [
+        {
+          "heading": "Give each roll its own strip of paper",
+          "text": "Suppose your cutting layout is 6 m long and fits the usable width. Each complete layer gives all the pieces for four garments. For this example, allow no joins within a layer and ignore end losses. Use 1 cm of paper for 1 m of fabric. Cut strips of 12 cm, 12 cm, 10 cm and 14 cm.",
+          "aside": "The width comes from the sample card. The roll lengths and garment counts are examples."
+        },
+        {
+          "heading": "First pair, four full layers",
+          "text": "Take two strips, each 12 cm long. Mark off 6 cm at a time, starting at one end of each strip. Each 12 m roll gives two full layers. That makes four layers and enough pieces for 16 garments."
+        },
+        {
+          "heading": "Second pair, two ends that add up to 6 m",
+          "text": "Now try strips of 10 cm and 14 cm. The 10 m roll gives one layer with 4 m left. The 14 m roll gives two layers with 2 m left. You still have 24 m in total, but the two ends cannot make one continuous layer. Three full layers give you 12 garments."
+        },
+        {
+          "heading": "Before ordering more fabric",
+          "text": "Write the missing sizes beside the two roll ends. Try a shorter layout on each end, one for the 4 m piece and one for the 2 m piece. Check the usable width, fabric direction and allowances at both ends. Count complete sets by size before deciding how much extra fabric you need."
+        }
+      ]
+    },
+    {
       "slug": "2026-12-30-blouse-neckline-facing",
       "category": "Sample room",
       "title": "Why can you see the facing on a blouse?",
