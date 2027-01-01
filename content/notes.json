@@ -19,6 +19,34 @@
   },
   "stories": [
     {
+      "slug": "2027-01-01-side-to-side-shade-check",
+      "category": "Fabric inspection",
+      "title": "Does the darker shade move when you swap the swatches?",
+      "intro": "A shadow falls across the pink swatch on our DRM sample sheet. Now picture a shirt with one front looking darker than the other. If the two fronts came from opposite sides of the same roll, a quick swap at the cutting table can help you decide what to check next.",
+      "image": "drm-pink-shade-check",
+      "alt": "Shadow across a pink DRM swatch beside a diagram showing three samples from across the fabric width, with the two outer samples swapping places",
+      "request": "Pink swatch on the DRM sample sheet",
+      "blocks": [
+        {
+          "heading": "Keep the middle piece in place",
+          "text": "From a single strip across the usable width, cut equal pieces from the left, centre and right. On the back of each piece, note the roll number and position, then draw an arrow along the roll direction. Lay them edge to edge on the same neutral background, face up, with all arrows pointing the same way.",
+          "aside": "The photo shows a shadow on one swatch. It cannot tell you whether the shade varies across a roll."
+        },
+        {
+          "heading": "Swap the ends without turning them",
+          "text": "Suppose the piece on the left looks darker. Exchange the two outer pieces, keeping the centre still. If the left side still looks darker, check for uneven light or a shadow. Move all three pieces to an evenly lit spot and repeat."
+        },
+        {
+          "heading": "What if the darker patch moves to the right?",
+          "text": "If the same piece still looks darker beside the centre, compare the pieces with the approved sample under the agreed inspection lighting. Repeat under a second light if the buyer specifies one. Use the agreed shade tolerance to decide whether the pieces can be paired."
+        },
+        {
+          "heading": "Check the shirt fronts before cutting the stack",
+          "text": "If the difference is outside tolerance, hold the roll for review. If the buyer approves cutting by shade group, try laying out both fronts within one matching area. Check the new fabric consumption before cutting. A single strip only tells you about that part of the roll."
+        }
+      ]
+    },
+    {
       "slug": "2026-12-31-roll-length-cutting-yield",
       "category": "Cut planning",
       "title": "How can 24 m yield 16 garments or just 12?",
